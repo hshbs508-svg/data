@@ -1,0 +1,3298 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <title>Glider Travels | Premium Holiday Packages & Custom Itineraries</title>
+    <meta name="title" content="Glider Travels | Premium Holiday Packages & Custom Itineraries">
+    <meta name="description" content="Book your next adventure with Glider Travels. We specialize in custom travel itineraries and premium holiday packages to Rajasthan, Dubai, Kerala, and beyond.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Glider Travels">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { brand: '#2563EB' },
+                    fontFamily: { sans: ['Roboto', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --blue-950: #051b3b;
+            --blue-800: #0d3b7a;
+            --blue-700: #174ea6;
+            --blue-500: #2563eb;
+            --blue-300: #8db8ff;
+            --blue-100: #eaf2ff;
+            --surface: #f5f9ff;
+            --ink: #0f172a;
+        }
+
+        body {
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 16% -8%, rgba(37, 99, 235, 0.08), transparent 46%),
+                radial-gradient(circle at 88% 4%, rgba(59, 130, 246, 0.06), transparent 42%),
+                linear-gradient(180deg, #ffffff 0%, #f8fbff 52%, #ffffff 100%);
+            min-height: 100vh;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 0px; height: 0px; }
+        .tour-card:hover img { transform: scale(1.1); }
+        .animate-fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        nav {
+            background: rgba(255, 255, 255, 0.92) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(37, 99, 235, 0.16);
+            box-shadow: 0 12px 30px -26px rgba(11, 61, 145, 0.75);
+        }
+
+        .mobile-menu-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 110;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .mobile-menu-layer.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mobile-menu-panel {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu-layer.open .mobile-menu-panel {
+            transform: translateX(0);
+        }
+
+        #view-home > header {
+            overflow: hidden;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        #view-home > header > img {
+            transform: scale(1.04);
+            animation: heroFloat 20s ease-in-out infinite alternate;
+        }
+
+        #view-home > header .bg-black\/40 {
+            display: block;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.24));
+        }
+
+        #view-home > header::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02) 58%, rgba(0, 0, 0, 0.12));
+            z-index: 1;
+        }
+
+        #view-home > header .relative.z-10 {
+            z-index: 2;
+        }
+
+        #inventory-grid {
+            gap: 1.65rem;
+        }
+
+        #inventory-grid > button,
+        #dest-grid > button > div,
+        #view-detail .bg-white,
+        #modal-payment .bg-white,
+        #modal-custom-pay .bg-white,
+        #modal-voucher .bg-white {
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            box-shadow: 0 20px 42px -34px rgba(3, 37, 84, 0.76);
+        }
+
+        #inventory-grid > button {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+
+        #inventory-grid > button:hover {
+            transform: translateY(-4px);
+            border-color: rgba(37, 99, 235, 0.35);
+            box-shadow: 0 26px 46px -34px rgba(3, 37, 84, 0.8);
+        }
+
+        #dest-grid > button > div {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(219, 234, 254, 0.42));
+        }
+
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.15em;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            background: linear-gradient(90deg, rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.3));
+            border-radius: 9999px;
+            padding: 0.4rem 0.9rem;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-kicker i {
+            color: #e5e7eb;
+            font-size: 0.68rem;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 6vw, 4rem);
+            line-height: 1.05;
+            text-shadow: 0 14px 36px rgba(4, 22, 52, 0.5);
+        }
+
+        .hero-subtitle {
+            max-width: 760px;
+            margin: 0 auto 1.45rem;
+            color: #f3f4f6;
+            font-size: clamp(0.95rem, 2vw, 1.12rem);
+            font-weight: 500;
+        }
+
+        .hero-search-shell {
+            border: 1px solid rgba(255, 255, 255, 0.52);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+        }
+
+        .section-panel {
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(243, 248, 255, 0.9) 100%);
+            border-radius: 1.1rem;
+            box-shadow: 0 18px 38px -34px rgba(15, 44, 91, 0.68);
+            backdrop-filter: blur(6px);
+        }
+
+        .trust-strip {
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            background: linear-gradient(180deg, #ffffff 0%, #f6faff 100%);
+            border-radius: 1rem;
+            box-shadow: 0 18px 35px -30px rgba(15, 44, 91, 0.58);
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.72rem;
+            padding: 0.9rem 1rem;
+        }
+
+        .trust-icon {
+            width: 2.2rem;
+            height: 2.2rem;
+            border-radius: 0.75rem;
+            background: #eaf2ff;
+            color: #2563eb;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.8rem;
+        }
+
+        .stat-card {
+            border: 1px solid rgba(191, 219, 254, 0.55);
+            background: linear-gradient(180deg, #ffffff 0%, #f3f8ff 100%);
+            border-radius: 0.95rem;
+            padding: 0.9rem;
+            text-align: center;
+        }
+
+        .collection-card {
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            border-radius: 1rem;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 14px 30px -28px rgba(15, 44, 91, 0.65);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 34px -27px rgba(15, 44, 91, 0.68);
+        }
+
+        .collection-card img {
+            transition: transform 0.6s ease;
+        }
+
+        .collection-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .review-carousel-shell {
+            border: 1px solid rgba(191, 219, 254, 0.62);
+            border-radius: 1rem;
+            background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
+            box-shadow: 0 18px 34px -30px rgba(17, 24, 39, 0.55);
+            overflow: hidden;
+        }
+
+        .review-slide {
+            min-width: 100%;
+            padding: 1.2rem 1.2rem;
+        }
+
+        .review-stars {
+            color: #2563eb;
+            letter-spacing: 0.08em;
+        }
+
+        .review-badge {
+            width: 2.3rem;
+            height: 2.3rem;
+            border-radius: 9999px;
+            background: #e8f1ff;
+            color: #1d4ed8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .review-dot {
+            width: 0.52rem;
+            height: 0.52rem;
+            border-radius: 9999px;
+            border: 1px solid #93c5fd;
+            background: #eaf3ff;
+            transition: all 0.2s ease;
+        }
+
+        .review-dot.active {
+            width: 1.4rem;
+            border-radius: 9999px;
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        @media (min-width: 768px) {
+            .review-slide {
+                min-height: 280px;
+                padding: 1.6rem 1.8rem;
+            }
+        }
+
+        .itinerary-day-card {
+            border: 1px solid rgba(191, 219, 254, 0.7);
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+            border-radius: 1rem;
+            box-shadow: 0 15px 32px -28px rgba(15, 23, 42, 0.5);
+        }
+
+        .itinerary-slot {
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 0.8rem;
+            background: #f8fbff;
+            padding: 0.65rem 0.75rem;
+        }
+
+        .itinerary-meta-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.55rem;
+            border: 1px solid rgba(219, 234, 254, 0.88);
+            border-radius: 0.75rem;
+            background: #f0f7ff;
+            padding: 0.55rem 0.65rem;
+            font-size: 0.74rem;
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .itinerary-chip {
+            border: 1px solid rgba(147, 197, 253, 0.55);
+            background: #eaf3ff;
+            color: #1e40af;
+            border-radius: 9999px;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+        }
+
+        #contact-page {
+            display: none;
+        }
+
+        #flights-page {
+            display: none;
+        }
+
+        #admin-page,
+        #booking-page,
+        #dashboard-page {
+            display: none;
+        }
+
+        body.page-admin #view-home,
+        body.page-admin #view-detail,
+        body.page-admin #contact-page,
+        body.page-admin #flights-page,
+        body.page-admin #booking-page,
+        body.page-admin #dashboard-page {
+            display: none !important;
+        }
+
+        body.page-admin #admin-page {
+            display: block;
+        }
+
+        body.page-bookings #view-home,
+        body.page-bookings #view-detail,
+        body.page-bookings #contact-page,
+        body.page-bookings #flights-page,
+        body.page-bookings #admin-page,
+        body.page-bookings #dashboard-page {
+            display: none !important;
+        }
+
+        body.page-bookings #booking-page {
+            display: block;
+        }
+
+        body.page-dashboard #view-home,
+        body.page-dashboard #view-detail,
+        body.page-dashboard #contact-page,
+        body.page-dashboard #flights-page,
+        body.page-dashboard #admin-page,
+        body.page-dashboard #booking-page {
+            display: none !important;
+        }
+
+        body.page-dashboard #dashboard-page {
+            display: block;
+        }
+
+        body.page-tour #view-home {
+            display: none !important;
+        }
+
+        body.page-tour #view-detail {
+            display: block !important;
+        }
+
+        body.page-contact #view-home,
+        body.page-contact #view-detail {
+            display: none !important;
+        }
+
+        body.page-contact #contact-page {
+            display: block;
+        }
+
+        body.page-flights #view-home,
+        body.page-flights #view-detail,
+        body.page-flights #contact-page {
+            display: none !important;
+        }
+
+        body.page-flights #flights-page {
+            display: block;
+        }
+
+        body.page-tours #home-hero,
+        body.page-tours #home-trust,
+        body.page-tours #home-stats,
+        body.page-tours #home-categories,
+        body.page-tours #home-reviews,
+        body.page-tours #home-destinations,
+        body.page-tours #glider-select,
+        body.page-tours #activities-section {
+            display: none;
+        }
+
+        body.page-tours #home-view-more-tours,
+        body.page-tours #home-view-more-activities {
+            display: none;
+        }
+
+        body.page-activities #home-hero,
+        body.page-activities #home-trust,
+        body.page-activities #home-stats,
+        body.page-activities #home-categories,
+        body.page-activities #home-reviews,
+        body.page-activities #home-inventory,
+        body.page-activities #glider-select,
+        body.page-activities #home-destinations {
+            display: none;
+        }
+
+        body.page-activities #home-view-more-tours,
+        body.page-activities #home-view-more-activities {
+            display: none;
+        }
+
+        .section-kicker {
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #1d4ed8;
+            margin-bottom: 0.4rem;
+        }
+
+        .luxury-clear-btn {
+            border: 1px solid rgba(37, 99, 235, 0.24);
+            background: rgba(255, 255, 255, 0.8);
+            color: #1e3a8a;
+            font-weight: 700;
+            border-radius: 9999px;
+            padding: 0.45rem 0.95rem;
+        }
+
+        .luxury-clear-btn:hover {
+            background: #2563eb;
+            color: #fff;
+            border-color: #2563eb;
+        }
+
+        .price-note {
+            font-size: 0.58rem;
+            color: #64748b;
+            font-weight: 600;
+            margin-top: 0.1rem;
+            line-height: 1.2;
+        }
+
+        .collection-expand {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.4s ease, margin-top 0.4s ease;
+        }
+
+        .collection-expand.open {
+            opacity: 1;
+            margin-top: 1rem;
+        }
+
+        #view-home > section.bg-white {
+            background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%) !important;
+            border-top: 1px solid rgba(37, 99, 235, 0.12);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="date"] {
+            border-color: rgba(148, 163, 184, 0.4) !important;
+            background-color: rgba(248, 251, 255, 0.95) !important;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+        }
+
+        footer {
+            background: linear-gradient(162deg, #061834 0%, #0b2f66 58%, #123a79 100%) !important;
+        }
+
+        footer .text-gray-400 { color: #d4e4ff !important; }
+        footer .text-gray-600 { color: #9fc2ff !important; }
+        footer .border-gray-800 { border-color: rgba(147, 197, 253, 0.24) !important; }
+
+        @keyframes heroFloat {
+            from { transform: scale(1.04) translateY(0); }
+            to { transform: scale(1.09) translateY(-10px); }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: clamp(1.9rem, 7vw, 3.1rem);
+            }
+
+            .hero-subtitle {
+                max-width: 640px;
+            }
+
+            #inventory-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                height: 72px !important;
+            }
+
+            #view-home {
+                padding-top: 56px;
+            }
+
+            #view-home > header {
+                height: 430px;
+            }
+
+            .hero-search-shell {
+                height: auto !important;
+                display: grid;
+                gap: 0.55rem;
+                padding: 0.7rem;
+            }
+
+            .hero-search-shell > div {
+                width: 100%;
+                height: 44px;
+                border-radius: 0.7rem;
+                background: #ffffff;
+                border: 1px solid rgba(203, 213, 225, 0.95);
+            }
+
+            .hero-search-shell button {
+                width: 100%;
+                margin-right: 0 !important;
+                height: 44px !important;
+            }
+
+            #inventory-grid > button {
+                height: auto;
+                min-height: 352px;
+            }
+
+            #inventory-grid > button h3 {
+                font-size: 14px;
+            }
+
+            #dest-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            #view-detail {
+                padding-top: 88px;
+            }
+
+            #view-detail .lg\\:sticky {
+                position: static;
+                top: auto;
+            }
+
+            #inventory-grid {
+                gap: 1.05rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.65rem;
+            }
+
+            .trust-item {
+                padding: 0.72rem 0.7rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.92rem;
+                margin-bottom: 1.1rem;
+            }
+
+            .itinerary-slot {
+                padding: 0.58rem 0.62rem;
+            }
+
+            .itinerary-meta-row {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            #view-home > header {
+                height: 390px;
+            }
+
+            #inventory-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #collection-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-strip {
+                border-radius: 0.8rem;
+            }
+        }
+
+        /* Hide sections dynamically */
+        .view-hidden { display: none !important; }
+        button, a, .cursor-pointer { -webkit-tap-highlight-color: transparent; outline: none; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased page-home">
+
+    <!-- NOTIFICATION TOAST -->
+    <div id="toast" class="fixed top-20 left-1/2 transform -translate-x-1/2 z-[2000] bg-gray-900 text-white px-6 py-3 rounded-lg shadow-xl flex items-center transition-all duration-300 opacity-0 pointer-events-none translate-y-[-20px]">
+        <i class="fa-solid fa-circle-check text-green-400 mr-3 text-lg"></i>
+        <span id="toast-msg" class="font-medium text-sm">Notification</span>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-50 top-0 bg-white shadow-sm h-20 transition-all duration-300">
+        <div class="max-w-[1200px] mx-auto px-4 h-full flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <!-- Logo -->
+                <button onclick="navigate('home'); return false;" class="flex items-center cursor-pointer hover:opacity-80 transition focus:outline-none">
+                    <img src="logo.jpg" alt="Glider" class="h-14 md:h-16 object-contain" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=GLIDER&background=0EA5E9&color=fff&size=100';">
+                </button>
+                
+                <!-- Desktop Search -->
+                <div class="hidden md:flex relative w-[180px] lg:w-[220px] xl:w-[280px]">
+                    <input type="text" id="nav-search" placeholder="Search destinations, tours..." class="w-full pl-4 pr-10 py-2.5 rounded-full bg-gray-100 focus:outline-none focus:ring-1 focus:ring-brand text-sm" onkeyup="handleSearch(event)">
+                    <button class="absolute right-1 top-1 bg-brand text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-sky-600 transition focus:outline-none" onclick="executeSearch()">
+                        <i class="fa-solid fa-search text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Nav Links -->
+            <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-600">
+                <a href="index.html" class="cursor-pointer hover:text-brand transition focus:outline-none">Home</a>
+                <a href="tours.html" class="cursor-pointer hover:text-brand transition focus:outline-none">Tours</a>
+                <a href="activities.html" class="cursor-pointer hover:text-brand transition focus:outline-none">Activities</a>
+                <a href="bookings.html" data-backend-tab="bookings" class="cursor-pointer hover:text-brand transition focus:outline-none">Bookings</a>
+                <a href="dashboard.html" data-backend-tab="dashboard" class="cursor-pointer hover:text-brand transition focus:outline-none">Dashboard</a>
+                <a href="admin.html" data-backend-tab="admin" class="cursor-pointer hover:text-brand transition focus:outline-none">Admin</a>
+                <a href="flights-hotels.html" class="cursor-pointer hover:text-brand transition focus:outline-none">Flights & Hotels</a>
+                <a href="contact.html" class="cursor-pointer hover:text-brand transition focus:outline-none">Contact</a>
+                <div class="h-5 w-px bg-gray-300"></div>
+                <button onclick="openCustomPayModal()" class="bg-sky-100 text-brand px-4 py-2 rounded-full font-bold hover:bg-sky-200 transition focus:outline-none flex items-center">
+                    <i class="fa-solid fa-bolt mr-2"></i> Quick Pay
+                </button>
+                <a href="tel:+918114412057" class="bg-brand text-white px-5 py-2 rounded-full font-bold shadow-md hover:bg-sky-600 transition flex items-center focus:outline-none focus:ring-2 focus:ring-sky-300">
+                    <i class="fa-solid fa-phone mr-2"></i> Support
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-gray-600 hover:text-brand text-xl transition focus:outline-none" onclick="openMobileMenu()" aria-label="Open mobile menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu" class="mobile-menu-layer md:hidden" aria-hidden="true">
+        <div class="absolute inset-0 bg-slate-900/45" onclick="closeMobileMenu()"></div>
+        <aside class="mobile-menu-panel absolute right-0 top-0 h-full w-[88%] max-w-[360px] bg-white border-l border-blue-100 shadow-2xl flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <img src="logo.jpg" alt="Glider" class="h-10 w-auto object-contain" onerror="this.style.display='none'">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-widest text-blue-700 font-bold">Menu</p>
+                        <p class="text-sm font-black text-slate-900">Glider Travels</p>
+                    </div>
+                </div>
+                <button class="w-9 h-9 rounded-full bg-blue-50 text-brand hover:bg-blue-100 transition focus:outline-none" onclick="closeMobileMenu()" aria-label="Close mobile menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="px-5 py-4 overflow-y-auto flex-1">
+                <p class="text-[11px] uppercase tracking-wider text-slate-500 font-bold mb-3">Pages</p>
+                <div class="grid grid-cols-2 gap-2 mb-5">
+                    <a href="index.html" onclick="closeMobileMenu()" class="px-3 py-2.5 text-xs rounded-lg border border-blue-100 bg-blue-50 text-brand font-bold text-left">Home</a>
+                    <a href="tours.html" onclick="closeMobileMenu()" class="px-3 py-2.5 text-xs rounded-lg border border-blue-100 text-slate-700 font-semibold text-left">Tours</a>
+                    <a href="activities.html" onclick="closeMobileMenu()" class="px-3 py-2.5 text-xs rounded-lg border border-blue-100 text-slate-700 font-semibold text-left">Activities</a>
+                    <a href="bookings.html" data-backend-tab="bookings" onclick="closeMobileMenu()" class="px-3 py-2.5 text-xs rounded-lg border border-blue-100 text-slate-700 font-semibold text-left">Bookings</a>
+                    <a href="dashboard.html" data-backend-tab="dashboard" onclick="closeMobileMenu()" class="px-3 py-2.5 text-xs rounded-lg border border-blue-100 text-slate-700 font-semibold text-left">Dashboard</a>
+                    <a href="admin.html" data-backend-tab="admin" onclick="closeMobileMenu()" class="px-3 py-2.5 text-xs rounded-lg border border-blue-100 text-slate-700 font-semibold text-left">Admin</a>
+                    <a href="flights-hotels.html" onclick="closeMobileMenu()" class="px-3 py-2.5 text-xs rounded-lg border border-blue-100 text-slate-700 font-semibold text-left">Flights & Hotels</a>
+                    <a href="contact.html" onclick="closeMobileMenu()" class="px-3 py-2.5 text-xs rounded-lg border border-blue-100 text-slate-700 font-semibold text-left">Contact</a>
+                </div>
+
+                <p class="text-[11px] uppercase tracking-wider text-slate-500 font-bold mb-3">Browse Categories</p>
+                <div class="grid grid-cols-2 gap-2 mb-5">
+                    <button onclick="mobileMenuCategory('All')" class="px-3 py-2.5 text-xs rounded-lg border border-blue-100 bg-blue-50 text-brand font-bold text-left">All Tours</button>
+                    <button onclick="mobileMenuCategory('India')" class="px-3 py-2.5 text-xs rounded-lg border border-blue-100 text-slate-700 font-semibold text-left">India</button>
+                    <button onclick="mobileMenuCategory('South East Asia')" class="px-3 py-2.5 text-xs rounded-lg border border-blue-100 text-slate-700 font-semibold text-left">South East Asia</button>
+                    <button onclick="mobileMenuCategory('Middle East')" class="px-3 py-2.5 text-xs rounded-lg border border-blue-100 text-slate-700 font-semibold text-left">Middle East</button>
+                    <button onclick="mobileMenuCategory('World')" class="px-3 py-2.5 text-xs rounded-lg border border-blue-100 text-slate-700 font-semibold text-left col-span-2">World</button>
+                </div>
+
+                <p class="text-[11px] uppercase tracking-wider text-slate-500 font-bold mb-3">Popular Destinations</p>
+                <div class="space-y-2 mb-5">
+                    <button onclick="mobileMenuSearch('Goa')" class="w-full text-left px-3 py-2.5 rounded-lg border border-slate-200 text-sm font-semibold text-slate-700 hover:border-blue-200 hover:text-brand">Goa</button>
+                    <button onclick="mobileMenuSearch('Manali')" class="w-full text-left px-3 py-2.5 rounded-lg border border-slate-200 text-sm font-semibold text-slate-700 hover:border-blue-200 hover:text-brand">Manali</button>
+                    <button onclick="mobileMenuSearch('Kerala')" class="w-full text-left px-3 py-2.5 rounded-lg border border-slate-200 text-sm font-semibold text-slate-700 hover:border-blue-200 hover:text-brand">Kerala</button>
+                    <button onclick="mobileMenuSearch('Dubai')" class="w-full text-left px-3 py-2.5 rounded-lg border border-slate-200 text-sm font-semibold text-slate-700 hover:border-blue-200 hover:text-brand">Dubai</button>
+                    <button onclick="mobileMenuSearch('Bali')" class="w-full text-left px-3 py-2.5 rounded-lg border border-slate-200 text-sm font-semibold text-slate-700 hover:border-blue-200 hover:text-brand">Bali</button>
+                </div>
+
+                <div class="space-y-2">
+                    <button onclick="mobileMenuHome()" class="w-full text-left px-3 py-2.5 rounded-lg border border-slate-200 text-sm font-semibold text-slate-700 hover:border-blue-200 hover:text-brand">
+                        <i class="fa-solid fa-house mr-2 text-brand"></i> Home
+                    </button>
+                    <button onclick="mobileMenuQuickPay()" class="w-full text-left px-3 py-2.5 rounded-lg border border-slate-200 text-sm font-semibold text-slate-700 hover:border-blue-200 hover:text-brand">
+                        <i class="fa-solid fa-bolt mr-2 text-brand"></i> Quick Pay
+                    </button>
+                    <a href="tel:+918114412057" onclick="closeMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg border border-slate-200 text-sm font-semibold text-slate-700 hover:border-blue-200 hover:text-brand">
+                        <i class="fa-solid fa-phone mr-2 text-brand"></i> Call Support
+                    </a>
+                    <a href="https://instagram.com/glidertravels" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg border border-slate-200 text-sm font-semibold text-slate-700 hover:border-blue-200 hover:text-brand">
+                        <i class="fa-brands fa-instagram mr-2 text-brand"></i> @glidertravels
+                    </a>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ==============================
+         HOME VIEW
+         ============================== -->
+    <div id="view-home" class="pt-16 animate-fade-in">
+        
+        <!-- HERO SECTION -->
+        <header id="home-hero" class="relative h-[470px] md:h-[560px] flex items-center justify-center">
+            <img src="hero-bg.jpg" class="absolute inset-0 w-full h-full object-cover z-0" alt="Banner" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80';">
+            <div class="absolute inset-0 bg-black/40 z-0"></div>
+            
+            <div class="relative z-10 text-center px-4 w-full max-w-4xl">
+                <div class="hero-kicker"><i class="fa-solid fa-gem"></i> Curated Luxury Holidays</div>
+                <h1 class="hero-title font-bold text-white mb-4">Travel Reimagined, Designed for You</h1>
+                <p class="hero-subtitle">Blue-sky escapes, premium stays, and seamless planning across handpicked global destinations.</p>
+                <div class="hero-search-shell p-2 rounded-2xl shadow-lg flex items-center h-14 md:h-16 w-full">
+                    <div class="flex-1 flex items-center px-4 h-full">
+                        <i class="fa-solid fa-search text-blue-400 mr-3"></i>
+                        <input type="text" id="hero-search" placeholder="Search destinations, tours..." class="w-full h-full outline-none text-gray-700" onkeyup="handleSearch(event)">
+                    </div>
+                    <button onclick="executeSearch()" class="bg-brand text-white font-bold px-8 h-10 md:h-12 rounded-xl hover:bg-sky-600 transition mr-1 focus:outline-none focus:ring-2 focus:ring-sky-300">Search</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- TRUST STRIP -->
+        <section id="home-trust" class="max-w-[1200px] mx-auto px-6 -mt-8 relative z-20">
+            <div class="trust-strip grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-100">
+                <div class="trust-item">
+                    <span class="trust-icon"><i class="fa-solid fa-badge-check"></i></span>
+                    <div>
+                        <p class="text-sm font-bold text-slate-800">Verified Packages</p>
+                        <p class="text-xs text-slate-500">Curated by travel experts</p>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon"><i class="fa-solid fa-wallet"></i></span>
+                    <div>
+                        <p class="text-sm font-bold text-slate-800">Best Price Match</p>
+                        <p class="text-xs text-slate-500">Transparent quote breakup</p>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon"><i class="fa-solid fa-phone-volume"></i></span>
+                    <div>
+                        <p class="text-sm font-bold text-slate-800">24x7 Support</p>
+                        <p class="text-xs text-slate-500">Pre-trip to on-trip help</p>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon"><i class="fa-solid fa-star"></i></span>
+                    <div>
+                        <p class="text-sm font-bold text-slate-800">Top Rated</p>
+                        <p class="text-xs text-slate-500">Real traveler reviews</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS -->
+        <section id="home-stats" class="max-w-[1200px] mx-auto px-6 pt-7">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p class="text-xl font-black text-brand">72+</p>
+                    <p class="text-xs text-slate-600 font-medium">Curated Itineraries</p>
+                </div>
+                <div class="stat-card">
+                    <p class="text-xl font-black text-brand">12</p>
+                    <p class="text-xs text-slate-600 font-medium">Top Destinations</p>
+                </div>
+                <div class="stat-card">
+                    <p class="text-xl font-black text-brand">4.8/5</p>
+                    <p class="text-xs text-slate-600 font-medium">Average Rating</p>
+                </div>
+                <div class="stat-card">
+                    <p class="text-xl font-black text-brand">24x7</p>
+                    <p class="text-xs text-slate-600 font-medium">Booking Assistance</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section id="home-categories" class="max-w-[1200px] mx-auto px-6 py-10">
+            <div class="section-panel flex justify-between md:justify-start md:space-x-10 overflow-x-auto px-5 md:px-7 pt-6 pb-5 custom-scrollbar">
+                <button class="flex flex-col items-center min-w-[90px] cursor-pointer group focus:outline-none" onclick="openCustomPayModal()">
+                    <div class="w-12 h-12 rounded-full flex items-center justify-center transition mb-2 bg-brand text-white text-lg shadow-md hover:bg-sky-600 hover:scale-105"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                    <span class="text-xs font-bold text-center text-brand">Quick Pay</span>
+                </button>
+                <button class="flex flex-col items-center min-w-[90px] cursor-pointer group focus:outline-none" onclick="setCategory('All')">
+                    <div id="cat-All" class="w-12 h-12 rounded-full flex items-center justify-center transition mb-2 bg-sky-100 text-brand text-lg"><i class="fa-solid fa-globe"></i></div>
+                    <span id="text-All" class="text-xs font-medium text-center text-brand">All Tours</span>
+                </button>
+                <button class="flex flex-col items-center min-w-[90px] cursor-pointer group focus:outline-none" onclick="setCategory('South East Asia')">
+                    <div id="cat-SEA" class="w-12 h-12 rounded-full flex items-center justify-center transition mb-2 bg-gray-100 text-gray-500 group-hover:bg-sky-100 group-hover:text-brand text-lg"><i class="fa-solid fa-umbrella-beach"></i></div>
+                    <span id="text-SEA" class="text-xs font-medium text-center text-gray-600 group-hover:text-gray-900">S.E. Asia</span>
+                </button>
+                <button class="flex flex-col items-center min-w-[90px] cursor-pointer group focus:outline-none" onclick="setCategory('Middle East')">
+                    <div id="cat-ME" class="w-12 h-12 rounded-full flex items-center justify-center transition mb-2 bg-gray-100 text-gray-500 group-hover:bg-sky-100 group-hover:text-brand text-lg"><i class="fa-solid fa-building"></i></div>
+                    <span id="text-ME" class="text-xs font-medium text-center text-gray-600 group-hover:text-gray-900">Middle East</span>
+                </button>
+                <button class="flex flex-col items-center min-w-[90px] cursor-pointer group focus:outline-none" onclick="setCategory('India')">
+                    <div id="cat-India" class="w-12 h-12 rounded-full flex items-center justify-center transition mb-2 bg-gray-100 text-gray-500 group-hover:bg-sky-100 group-hover:text-brand text-lg"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <span id="text-India" class="text-xs font-medium text-center text-gray-600 group-hover:text-gray-900">India</span>
+                </button>
+                <button class="flex flex-col items-center min-w-[90px] cursor-pointer group focus:outline-none" onclick="setCategory('World')">
+                    <div id="cat-World" class="w-12 h-12 rounded-full flex items-center justify-center transition mb-2 bg-gray-100 text-gray-500 group-hover:bg-sky-100 group-hover:text-brand text-lg"><i class="fa-solid fa-plane"></i></div>
+                    <span id="text-World" class="text-xs font-medium text-center text-gray-600 group-hover:text-gray-900">World</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- CURATED COLLECTIONS -->
+        <section id="home-collections" class="max-w-[1200px] mx-auto px-6 pb-10">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <p class="section-kicker">Top Collections</p>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Trending Routes</h2>
+                </div>
+            </div>
+            <div id="collection-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Collections injected by JS -->
+            </div>
+            <div id="collection-expand" class="collection-expand">
+                <!-- Expanded destination results injected by JS -->
+            </div>
+        </section>
+
+        <!-- TRUSTED REVIEWS -->
+        <section id="home-reviews" class="max-w-[1200px] mx-auto px-6 pb-12">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <p class="section-kicker">Customer Love</p>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800">What Travelers Say About Glider</h2>
+                </div>
+                <span class="hidden md:inline-flex items-center text-xs font-bold uppercase tracking-wider text-brand bg-blue-50 px-3 py-1.5 rounded-full border border-blue-100">
+                    <i class="fa-solid fa-circle-check mr-2"></i> Verified Feedback
+                </span>
+            </div>
+            <div class="review-carousel-shell">
+                <div id="review-track" class="flex transition-transform duration-700 ease-out">
+                    <!-- Slides injected by JS -->
+                </div>
+            </div>
+            <div class="flex items-center justify-center mt-4">
+                <div id="review-dots" class="flex items-center gap-2">
+                    <!-- Dots injected by JS -->
+                </div>
+            </div>
+            <p class="text-center text-[11px] text-slate-500 font-semibold mt-2">
+                <i class="fa-solid fa-arrows-left-right mr-1 text-brand"></i> Auto-swiping testimonials
+            </p>
+        </section>
+
+        <!-- GLIDER SELECT SPOTLIGHT -->
+        <section id="glider-select" class="max-w-[1200px] mx-auto px-6 pb-14 hidden">
+            <div class="section-panel p-6 md:p-8">
+                <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+                    <div>
+                        <p class="section-kicker">Glider Select</p>
+                        <h2 class="text-2xl md:text-3xl font-bold text-gray-800" id="glider-select-title">Destination Spotlight</h2>
+                        <p class="text-sm text-gray-500 mt-1" id="glider-select-subtitle">Tours and activities shown side by side.</p>
+                    </div>
+                    <button class="luxury-clear-btn text-sm cursor-pointer transition focus:outline-none" onclick="clearGliderSelect()">Clear Selection</button>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-lg font-bold text-gray-800">Top Tours</h3>
+                            <span class="text-xs text-gray-500" id="glider-select-tour-count">0 tours</span>
+                        </div>
+                        <div id="glider-select-tours" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-lg font-bold text-gray-800">Top Activities</h3>
+                    <span class="text-xs font-semibold text-slate-400">Glider Activities</span>
+                        </div>
+                        <div id="glider-select-activities" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INVENTORY GRID -->
+        <section id="home-inventory" class="max-w-[1200px] mx-auto px-6 pb-20">
+            <div class="flex justify-between items-center gap-4 flex-wrap mb-6">
+                <div>
+                    <p class="section-kicker">Signature Collection</p>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800" id="grid-title">All Premium Tours</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="luxury-clear-btn text-sm cursor-pointer transition focus:outline-none" onclick="setCategory('All')">Clear Filters</button>
+                    <a href="tours.html" id="home-view-more-tours" class="text-sm font-semibold text-brand hover:text-blue-700 transition">View More</a>
+                </div>
+            </div>
+            
+            <div id="inventory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Cards injected here via JS -->
+            </div>
+            
+            <div id="no-results" class="hidden text-center py-16">
+                <i class="fa-solid fa-box-open text-5xl text-gray-300 mb-4"></i>
+                <h3 class="text-xl font-bold text-gray-700">No results found</h3>
+                <p class="text-gray-500 mt-1">Try adjusting your search or filters.</p>
+                <button onclick="setCategory('All')" class="mt-4 text-brand font-bold hover:underline focus:outline-none">View all tours</button>
+            </div>
+        </section>
+
+        <!-- POPULAR DESTINATIONS -->
+        <section id="home-destinations" class="bg-white py-16 border-t border-gray-100">
+            <div class="max-w-[1200px] mx-auto px-6">
+                <p class="section-kicker">Most Loved Routes</p>
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-8">Major Destinations</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4" id="dest-grid">
+                    <!-- Destinations injected here via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTIVITIES -->
+        <section class="bg-[#f7fbff] py-16 border-t border-blue-50" id="activities-section">
+            <div class="max-w-[1200px] mx-auto px-6">
+                <div class="flex flex-wrap items-end justify-between gap-6 mb-8">
+                    <div>
+                        <p class="section-kicker">Glider Picks</p>
+                        <h2 class="text-2xl md:text-3xl font-bold text-gray-800" id="activity-title">Top Activities</h2>
+                        <p class="text-sm text-gray-500 mt-1" id="activity-subtitle">Handpicked experiences aligned to your destination.</p>
+                        <p class="price-note" id="activity-policy-note">Check the activity cancellation policy shown on your booking/voucher. If free cancellation is offered, cancel within the stated period; some activities have conditional or no-cancellation policies.</p>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs font-semibold text-slate-400">
+                        <span>Glider Activities</span>
+                        <a href="activities.html" id="home-view-more-activities" class="text-sm font-semibold text-brand hover:text-blue-700 transition">View More</a>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2 mb-6" id="activity-destinations">
+                    <!-- Destination chips injected here -->
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="activity-grid">
+                    <!-- Activity cards injected here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FLIGHTS & HOTELS PAGE -->
+    <section id="flights-page" class="max-w-[1200px] mx-auto px-6 py-16">
+        <div class="section-panel p-6 md:p-8">
+            <div class="flex flex-wrap items-start justify-between gap-6 mb-8">
+                <div>
+                    <p class="section-kicker">Flight & Hotel API</p>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Book Flights & Hotels</h2>
+                    <p class="text-sm text-gray-500 mt-1">This page is reserved for the booking API integration. Use the forms below to simulate the flow.</p>
+                </div>
+                <span class="text-xs font-semibold text-slate-400">API Ready</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">Search Flights</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-2">From</label>
+                            <input type="text" placeholder="Origin city" class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none font-medium text-gray-700 bg-gray-50 transition">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-2">To</label>
+                            <input type="text" placeholder="Destination city" class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none font-medium text-gray-700 bg-gray-50 transition">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-2">Depart</label>
+                            <input type="date" class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none font-medium text-gray-700 bg-gray-50 transition">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-2">Return</label>
+                            <input type="date" class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none font-medium text-gray-700 bg-gray-50 transition">
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <label class="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-2">Travelers</label>
+                        <input type="number" min="1" value="1" class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none font-medium text-gray-700 bg-gray-50 transition">
+                    </div>
+                    <button onclick="showToast('Flight API integration coming soon!')" class="mt-5 w-full bg-brand text-white font-bold py-3.5 rounded-xl hover:bg-sky-600 transition shadow-md flex justify-center items-center text-base focus:outline-none">
+                        Search Flights
+                    </button>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">Search Hotels</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="sm:col-span-2">
+                            <label class="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-2">City / Destination</label>
+                            <input type="text" placeholder="Hotel city" class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none font-medium text-gray-700 bg-gray-50 transition">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-2">Check-in</label>
+                            <input type="date" class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none font-medium text-gray-700 bg-gray-50 transition">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-2">Check-out</label>
+                            <input type="date" class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none font-medium text-gray-700 bg-gray-50 transition">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-2">Rooms</label>
+                            <input type="number" min="1" value="1" class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none font-medium text-gray-700 bg-gray-50 transition">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-2">Guests</label>
+                            <input type="number" min="1" value="2" class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none font-medium text-gray-700 bg-gray-50 transition">
+                        </div>
+                    </div>
+                    <button onclick="showToast('Hotel API integration coming soon!')" class="mt-5 w-full bg-brand text-white font-bold py-3.5 rounded-xl hover:bg-sky-600 transition shadow-md flex justify-center items-center text-base focus:outline-none">
+                        Search Hotels
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section id="contact-page" class="max-w-[1200px] mx-auto px-6 py-16">
+        <div class="section-panel p-6 md:p-8">
+            <div class="flex flex-wrap items-start justify-between gap-6 mb-8">
+                <div>
+                    <p class="section-kicker">Contact</p>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Talk to Glider Travels</h2>
+                    <p class="text-sm text-gray-500 mt-1">We are here to help with bookings, custom itineraries, and support.</p>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand bg-blue-50 px-3 py-1.5 rounded-full border border-blue-100">
+                    24x7 Support
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white border border-blue-100 rounded-xl p-4">
+                    <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Email</p>
+                    <p class="text-sm font-semibold text-gray-800">support@glidertravels.com</p>
+                    <a href="mailto:support@glidertravels.com" class="text-sm text-brand font-bold hover:underline mt-3 inline-flex items-center">
+                        Send Email <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+                <div class="bg-white border border-blue-100 rounded-xl p-4">
+                    <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Phone</p>
+                    <p class="text-sm font-semibold text-gray-800">+91 81144 12057</p>
+                    <a href="tel:+918114412057" class="text-sm text-brand font-bold hover:underline mt-3 inline-flex items-center">
+                        Call Now <i class="fa-solid fa-phone ml-2 text-xs"></i>
+                    </a>
+                </div>
+                <div class="bg-white border border-blue-100 rounded-xl p-4">
+                    <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Instagram</p>
+                    <p class="text-sm font-semibold text-gray-800">@glidertravels</p>
+                    <a href="https://instagram.com/glidertravels" target="_blank" rel="noopener noreferrer" class="text-sm text-brand font-bold hover:underline mt-3 inline-flex items-center">
+                        View Profile <i class="fa-brands fa-instagram ml-2 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+                <button onclick="openCustomPayModal()" class="bg-brand text-white px-5 py-2.5 rounded-full font-bold shadow-md hover:bg-sky-600 transition focus:outline-none flex items-center">
+                    <i class="fa-solid fa-bolt mr-2"></i> Quick Pay
+                </button>
+                <button onclick="showToast('A Glider expert will reach out shortly.')" class="bg-sky-100 text-brand px-5 py-2.5 rounded-full font-bold hover:bg-sky-200 transition focus:outline-none flex items-center">
+                    <i class="fa-solid fa-headset mr-2"></i> Request Callback
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================
+         DETAIL VIEW
+         ============================== -->
+    <div id="view-detail" class="pt-24 pb-20 view-hidden bg-[#eef5ff] min-h-screen">
+        <div class="max-w-[1000px] mx-auto px-4">
+            <div class="flex items-center justify-between mb-4">
+                <button onclick="navigate('home')" class="inline-flex items-center text-sm font-semibold text-gray-600 hover:text-brand transition focus:outline-none">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Back to Home
+                </button>
+                <button onclick="openCustomPayModal()" class="text-xs font-bold uppercase tracking-wider text-brand hover:text-blue-700 transition focus:outline-none">Quick Pay</button>
+            </div>
+            <!-- Breadcrumbs -->
+            <div class="text-xs text-gray-500 mb-4 flex items-center">
+                <button class="cursor-pointer hover:text-brand transition focus:outline-none" onclick="navigate('home')">Home</button> 
+                <span class="mx-2">&gt;</span> 
+                <button id="dt-dest" class="cursor-pointer hover:text-brand transition focus:outline-none" onclick="setSearch(this.innerText)">Location</button> 
+                <span class="mx-2">&gt;</span> 
+                <span id="dt-crumb-name" class="text-gray-800 font-medium truncate w-48 sm:w-auto">Tour Name</span>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left Content -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-xl overflow-hidden shadow-sm mb-6">
+                        <div class="relative h-[300px] sm:h-[400px]">
+                            <img id="dt-img" src="" class="w-full h-full object-cover" alt="Tour" loading="lazy" decoding="async">
+                            <div id="dt-tag" class="absolute top-4 left-4 bg-brand text-white text-xs font-bold px-3 py-1 rounded-md hidden"></div>
+                        </div>
+                        <div class="p-6">
+                            <h1 id="dt-title" class="text-2xl font-bold text-gray-900 mb-3">Tour Name</h1>
+                            
+                            <div class="flex flex-wrap items-center gap-4 text-sm text-gray-500 mb-6">
+                                <span class="flex items-center text-brand font-bold"><i class="fa-solid fa-star mr-1"></i> <span id="dt-rating">4.8</span></span>
+                                <span>(<span id="dt-reviews">0</span> reviews)</span>
+                                <span class="flex items-center"><i class="fa-solid fa-location-dot mr-1 text-gray-400"></i> <span id="dt-loc">Location</span></span>
+                                <span class="text-xs bg-sky-100 text-brand px-2 py-0.5 rounded font-bold" id="dt-category">Premium Tour</span>
+                            </div>
+                            
+                            <!-- Tabs -->
+                            <div class="flex border-b border-gray-200 mb-6 overflow-x-auto custom-scrollbar">
+                                <button onclick="switchTab('itinerary')" id="tab-itinerary" class="tab-btn px-4 py-2 font-bold text-sm whitespace-nowrap text-brand border-b-2 border-brand transition focus:outline-none">Itinerary / Details</button>
+                                <button onclick="switchTab('inclusions')" id="tab-inclusions" class="tab-btn px-4 py-2 font-bold text-sm whitespace-nowrap text-gray-500 border-b-2 border-transparent hover:text-gray-700 transition focus:outline-none">Inclusions</button>
+                                <button onclick="switchTab('policies')" id="tab-policies" class="tab-btn px-4 py-2 font-bold text-sm whitespace-nowrap text-gray-500 border-b-2 border-transparent hover:text-gray-700 transition focus:outline-none">Policies</button>
+                            </div>
+
+                            <!-- Tab Content -->
+                            <div id="content-itinerary" class="tab-content block space-y-6">
+                                <div class="bg-white border border-blue-100 rounded-xl p-4">
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700 mb-2">Trip Highlights</p>
+                                    <div id="dt-highlights-list" class="flex flex-wrap gap-2">
+                                        <!-- Highlights injected via JS -->
+                                    </div>
+                                </div>
+
+                                <div class="relative ml-2">
+                                    <div class="absolute left-3.5 top-0 bottom-0 w-0.5 bg-gray-200"></div>
+                                    <div id="dt-itinerary-list">
+                                        <!-- Itinerary injected via JS -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="content-inclusions" class="tab-content hidden space-y-3">
+                                <h4 class="font-bold text-sm text-gray-800">What's Included</h4>
+                                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-600">
+                                    <li class="flex items-center"><i class="fa-solid fa-circle-check text-green-500 mr-2"></i> Standard Accommodation</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-circle-check text-green-500 mr-2"></i> All Local Taxes & Fees</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-circle-check text-green-500 mr-2"></i> Professional Guide/Driver</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-circle-check text-green-500 mr-2"></i> 24/7 Glider Support</li>
+                                </ul>
+                            </div>
+
+                            <div id="content-policies" class="tab-content hidden">
+                                <div class="bg-gray-50 p-5 rounded-lg border border-gray-200 text-sm space-y-3">
+                                    <div class="flex justify-between border-b border-gray-200 pb-2"><span class="text-gray-600">Booking Terms:</span><span class="font-bold text-gray-800" id="dt-terms">As per confirmed quotation</span></div>
+                                    <div class="flex justify-between pb-2"><span class="text-gray-600">Cancellation:</span><span class="font-bold text-green-600" id="dt-cancellation">Per quotation schedule</span></div>
+                                    <div class="flex items-center text-xs text-sky-700 mt-2 bg-sky-100/50 border border-sky-200 p-3 rounded-md">
+                                        <i class="fa-solid fa-triangle-exclamation mr-2"></i> <span id="dt-policy-note">Cancellation fees follow the schedule in your confirmed quotation; component suppliers apply their own rules. Refunds are processed per those terms and may exclude non-refundable components.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Content (Booking Card) -->
+                <div class="relative">
+                    <div class="bg-white rounded-xl shadow-sm p-6 lg:sticky lg:top-24 border border-gray-100">
+                        <div class="flex items-end space-x-2 mb-6">
+                            <span class="text-3xl font-black text-brand" id="dt-price">&#8377; 0</span>
+                            <span class="text-sm text-gray-400 line-through mb-1" id="dt-old-price">&#8377; 0</span>
+                        </div>
+                        <p class="price-note">(Excl. 5% GST + 5% TCS)</p>
+                        
+                        <div class="space-y-5 mb-6">
+                            <div>
+                                <label class="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-2">Select Start Date</label>
+                                <input type="date" id="book-date" class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none font-medium text-gray-700 bg-gray-50 transition cursor-pointer">
+                            </div>
+                            
+                            <!-- TRAVELERS SECTION ADDED WITH KIDS COUNTER (0-16) -->
+                            <div>
+                                <label class="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-2">Travelers</label>
+                                
+                                <div class="flex justify-between items-center border border-gray-300 rounded-lg p-2 bg-gray-50 mb-3">
+                                    <div>
+                                        <span class="text-sm font-medium text-gray-700 pl-2 block">Adults</span>
+                                        <span class="text-[10px] text-gray-500 pl-2 font-bold">16+ years</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3 bg-white border border-gray-200 rounded-md p-1">
+                                        <button onclick="updateGuests('adults', -1)" class="w-7 h-7 flex items-center justify-center rounded text-gray-500 hover:bg-gray-100 font-bold transition focus:outline-none"><i class="fa-solid fa-minus text-xs"></i></button>
+                                        <span class="text-sm font-bold w-4 text-center" id="book-adults">2</span>
+                                        <button onclick="updateGuests('adults', 1)" class="w-7 h-7 flex items-center justify-center rounded text-gray-500 hover:bg-gray-100 font-bold transition focus:outline-none"><i class="fa-solid fa-plus text-xs"></i></button>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-between items-center border border-gray-300 rounded-lg p-2 bg-gray-50">
+                                    <div>
+                                        <span class="text-sm font-medium text-gray-700 pl-2 block">Kids</span>
+                                        <span class="text-[10px] text-gray-500 pl-2 font-bold">0-16 yrs (75% Price)</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3 bg-white border border-gray-200 rounded-md p-1">
+                                        <button onclick="updateGuests('kids', -1)" class="w-7 h-7 flex items-center justify-center rounded text-gray-500 hover:bg-gray-100 font-bold transition focus:outline-none"><i class="fa-solid fa-minus text-xs"></i></button>
+                                        <span class="text-sm font-bold w-4 text-center" id="book-kids">0</span>
+                                        <button onclick="updateGuests('kids', 1)" class="w-7 h-7 flex items-center justify-center rounded text-gray-500 hover:bg-gray-100 font-bold transition focus:outline-none"><i class="fa-solid fa-plus text-xs"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-dashed border-gray-200 pt-4 mb-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm text-gray-500">Total Price</span>
+                                <span class="font-bold text-gray-900" id="book-total">&#8377; 0</span>
+                            </div>
+                            <div class="flex justify-between items-center text-brand bg-sky-50 p-3 rounded-lg border border-sky-100 transition">
+                                <span class="text-sm font-bold" id="book-payable-label">50% Deposit</span>
+                                <span class="font-black text-xl" id="book-payable">&#8377; 0</span>
+                            </div>
+                            <p class="price-note text-center">(Excl. 5% GST + 5% TCS)</p>
+                        </div>
+                        
+                        <button onclick="openPayment()" class="w-full bg-brand text-white font-bold py-4 rounded-xl hover:bg-sky-600 transition shadow-md hover:shadow-lg flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-sky-300">
+                            Book Now <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <div class="mt-4 flex items-center justify-center text-xs text-green-600 font-medium">
+                            <i class="fa-solid fa-bolt mr-1"></i> Fast Booking Confirmation
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==============================
+         MODALS
+         ============================== -->
+    
+    <!-- Custom Booking Pay Modal -->
+    <div id="modal-custom-pay" class="fixed inset-0 z-[4000] bg-black/70 backdrop-blur-sm view-hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-fade-in">
+            <div class="bg-gray-50 px-6 py-4 border-b flex justify-between items-center">
+                <div class="flex items-center space-x-2"><i class="fa-solid fa-bolt text-brand text-lg"></i><span class="font-bold text-gray-800">Custom Booking Payment</span></div>
+                <button onclick="closeCustomPayModal()" class="text-gray-400 hover:text-gray-800 transition focus:outline-none"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="p-6 space-y-5">
+                <div>
+                    <label class="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-2">Booking Reference / Name</label>
+                    <input type="text" id="custom-book-code" placeholder="e.g. GL-8562 or John Doe" class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none font-medium text-gray-700 bg-gray-50 transition">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-2">Total Package Amount (&#8377;)</label>
+                    <input type="number" id="custom-total-amount" placeholder="e.g. 50000" oninput="updateCustomDeposit()" class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none font-medium text-gray-700 bg-gray-50 transition">
+                </div>
+                <div class="bg-sky-50 p-4 rounded-xl border border-sky-100 flex justify-between items-center">
+                    <span class="text-sm font-bold text-gray-700">50% Advance Required</span>
+                    <span class="text-2xl font-black text-brand" id="custom-deposit-amount">&#8377; 0</span>
+                </div>
+                <p class="price-note text-center">(Excl. 5% GST + 5% TCS)</p>
+                <button onclick="proceedToCustomPayment()" class="w-full bg-brand text-white font-bold py-3.5 rounded-xl hover:bg-sky-600 transition shadow-md flex justify-center items-center text-base focus:outline-none">
+                    Proceed to Pay <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="modal-payment" class="fixed inset-0 z-[5000] bg-black/70 backdrop-blur-sm view-hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-fade-in">
+            <div class="bg-gray-50 px-6 py-4 border-b flex justify-between items-center">
+                <div class="flex items-center space-x-2"><i class="fa-solid fa-qrcode text-brand text-lg"></i><span class="font-bold text-gray-800">Scan to Pay</span></div>
+                <button onclick="closeModals()" class="text-gray-400 hover:text-gray-800 transition focus:outline-none"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="p-6">
+                <div class="text-center mb-6">
+                    <p class="text-sm text-gray-500 mb-1" id="pay-type-label">Paying 50% Deposit</p>
+                    <h2 class="text-4xl font-black text-gray-900" id="pay-amount">&#8377; 0</h2>
+                </div>
+                
+                <div class="text-center mb-6">
+                    <p class="text-sm font-bold text-gray-700 mb-3">Pay securely using any UPI App</p>
+                    <p class="price-note text-center">(Excl. 5% GST + 5% TCS)</p>
+                    <div class="bg-gray-50 border-2 border-gray-100 rounded-2xl p-4 inline-block shadow-sm">
+                        <img src="payment qr glider.jpeg" alt="Glider Travels QR Code" class="w-48 h-48 object-contain rounded-lg mx-auto" onerror="this.onerror=null; this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay';">
+                    </div>
+                    <div class="flex justify-center items-center gap-3 mt-4">
+                        <img src="assets/payments/gpay.svg" class="h-4 sm:h-5" alt="Google Pay">
+                        <img src="assets/payments/phonepe.svg" class="h-4 sm:h-5" alt="PhonePe">
+                        <img src="assets/payments/paytm.svg" class="h-4 sm:h-5" alt="Paytm">
+                    </div>
+                </div>
+
+                <div class="bg-sky-50 p-4 rounded-xl border border-sky-100 mb-2 text-center">
+                    <p class="text-sm font-bold text-gray-800 mb-3">Step 2: Send Screenshot</p>
+                    <button id="btn-process-pay" onclick="processEmailPayment()" class="w-full bg-brand text-white font-bold py-3.5 rounded-xl hover:bg-sky-600 transition shadow-md flex justify-center items-center text-base focus:outline-none focus:ring-2 focus:ring-sky-300">
+                        <i class="fa-regular fa-envelope mr-2"></i> I Have Paid
+                    </button>
+                    <p class="text-xs text-gray-500 mt-1 leading-relaxed">Clicking this will open your email app.<br><span class="font-bold text-gray-700">Please attach your screenshot to the email.</span></p>
+                </div>
+            </div>
+            <div class="bg-gray-100 px-6 py-3 border-t text-center">
+                <p class="text-[11px] text-gray-500 flex items-center justify-center font-medium"><i class="fa-solid fa-shield-check mr-1"></i> 100% Secure Payment</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voucher Modal -->
+    <div id="modal-voucher" class="fixed inset-0 z-[4000] bg-black/80 backdrop-blur-md view-hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl relative animate-fade-in">
+            <button onclick="navigate('home'); closeModals();" class="absolute top-4 right-4 text-white hover:text-gray-200 z-10 bg-black/20 w-8 h-8 flex items-center justify-center rounded-full transition focus:outline-none"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="bg-brand p-8 text-white text-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-white/10 skew-y-6 transform origin-bottom-left"></div>
+                <div class="relative z-10">
+                    <div class="w-16 h-16 bg-white text-brand rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                        <i class="fa-solid fa-check text-3xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-black mb-1">Booking Confirmed!</h2>
+                    <p class="text-sky-100 font-medium">Your Tour Voucher is ready</p>
+                </div>
+            </div>
+            
+            <div class="p-8">
+                <div class="border-b-2 border-dashed border-gray-200 pb-6 mb-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 leading-tight" id="v-title">Tour Name</h3>
+                    <div class="flex items-center text-sm text-gray-500 mb-5 font-medium">
+                        <i class="fa-solid fa-clock mr-2 text-brand"></i> <span id="v-duration">1 Day</span>
+                        <span class="mx-3 text-gray-300">|</span>
+                        <i class="fa-solid fa-location-dot mr-2 text-brand"></i> <span id="v-dest-voucher">Location</span>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-xl p-4 flex justify-between items-center border border-gray-100">
+                        <div>
+                            <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-1">Start Date</p>
+                            <p class="font-bold text-gray-900" id="v-date">2026-03-01</p>
+                        </div>
+                        <div class="text-right border-l pl-4 border-gray-200">
+                            <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-1">Travelers</p>
+                            <p class="font-bold text-gray-900" id="v-guests">2 Pax</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mb-8">
+                    <div class="bg-white border-2 border-gray-900 p-2 inline-block rounded-xl mb-3">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=GLIDER-CONFIRMED" alt="QR Code" class="w-24 h-24">
+                    </div>
+                    <br>
+                    <p class="text-sm font-mono text-gray-500 tracking-widest bg-gray-100 py-1 px-3 rounded inline-block" id="v-id">KL-123456</p>
+                </div>
+                
+                <div class="flex gap-4">
+                    <button onclick="window.print()" class="flex-1 bg-gray-100 text-gray-700 py-3.5 rounded-xl font-bold text-sm hover:bg-gray-200 transition flex justify-center items-center focus:outline-none focus:ring-2 focus:ring-gray-300">
+                        <i class="fa-solid fa-print mr-2"></i> Print
+                    </button>
+                    <button onclick="navigate('home'); closeModals();" class="flex-1 bg-brand text-white py-3.5 rounded-xl font-bold text-sm hover:bg-sky-600 transition flex justify-center items-center shadow-md focus:outline-none focus:ring-2 focus:ring-sky-300">
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8 border-t-[6px] border-brand mt-10">
+        <div class="max-w-[1200px] mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12 border-b border-gray-800 pb-12">
+                <div>
+                    <img src="logo.jpg" alt="Glider" class="h-16 mb-6 bg-white p-1 rounded-xl" onerror="this.style.display='none'">
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Your premium partner for global tours, attraction tickets, and unforgettable memories.</p>
+                    <div class="flex space-x-3">
+                        <button onclick="showToast('Facebook page coming soon!');" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand transition focus:outline-none"><i class="fa-brands fa-facebook-f text-xs"></i></button>
+                        <a href="https://instagram.com/glidertravels" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand transition focus:outline-none" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram text-xs"></i>
+                        </a>
+                        <button onclick="showToast('Twitter page coming soon!');" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand transition focus:outline-none"><i class="fa-brands fa-twitter text-xs"></i></button>
+                    </div>
+                    <a href="https://instagram.com/glidertravels" target="_blank" rel="noopener noreferrer" class="inline-flex items-center mt-4 text-sm text-gray-400 hover:text-brand transition">
+                        <i class="fa-brands fa-instagram mr-2"></i> @glidertravels
+                    </a>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Discover</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><button onclick="setSearch('Dubai')" class="hover:text-brand transition cursor-pointer focus:outline-none">Dubai Tours</button></li>
+                        <li><button onclick="setSearch('Thailand')" class="hover:text-brand transition cursor-pointer focus:outline-none">Thailand Escapes</button></li>
+                        <li><button onclick="setSearch('Singapore')" class="hover:text-brand transition cursor-pointer focus:outline-none">Singapore Packages</button></li>
+                        <li><button onclick="setSearch('Bali')" class="hover:text-brand transition cursor-pointer focus:outline-none">Bali Getaways</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Support & Contact</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="mailto:support@glidertravels.com" class="hover:text-brand transition flex items-center"><i class="fa-regular fa-envelope w-5"></i> support@glidertravels.com</a></li>
+                        <li><a href="tel:+918114412057" class="hover:text-brand transition flex items-center"><i class="fa-solid fa-phone w-5"></i> 8114412057</a></li>
+                        <li><a href="https://instagram.com/glidertravels" target="_blank" rel="noopener noreferrer" class="hover:text-brand transition flex items-center"><i class="fa-brands fa-instagram w-5"></i> @glidertravels</a></li>
+                        <li><button onclick="showToast('Help Center coming soon!');" class="hover:text-brand transition flex items-center focus:outline-none"><i class="fa-solid fa-circle-question w-5"></i> Help Center</button></li>
+                        <li><button onclick="showToast('Policies coming soon!');" class="hover:text-brand transition flex items-center focus:outline-none"><i class="fa-solid fa-file-contract w-5"></i> Policies</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Newsletter</h4>
+                    <p class="text-gray-400 text-sm mb-4">Subscribe for the latest travel deals.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Email address" class="px-4 py-2 w-full rounded-l-md text-gray-900 outline-none focus:ring-2 focus:ring-brand">
+                        <button onclick="showToast('Subscribed to Newsletter successfully!')" class="bg-brand px-4 py-2 rounded-r-md hover:bg-sky-600 transition focus:outline-none"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-sm text-gray-600 font-medium">
+                <p class="price-note text-gray-400">(Excl. 5% GST + 5% TCS)</p>
+                &copy; 2026 Glider Travels Inc. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==============================
+         JAVASCRIPT LOGIC
+         ============================== -->
+    <script>
+        // --- 1. DATA (All Tours, No Attractions) ---
+        const INVENTORY = [
+            // MIDDLE EAST (DUBAI)
+            { id: 'dxb-01', name: "Dubai Super Saver (4N/5D)", dest: "Dubai", cat: "Middle East", duration: "5 Days", price: 32000, oldPrice: 38000, rating: 4.8, reviews: "2.1k", img: "https://images.unsplash.com/photo-1512453979798-5ea904ac2294?auto=format&fit=crop&q=80", tag: "Best Seller", itinerary: [{ day: 1, title: "Arrival", desc: "Airport Pickup & Dhow Cruise Dinner." }, { day: 2, title: "City Tour", desc: "Half day Dubai City Tour + Burj Khalifa 124th Floor." }, { day: 3, title: "Desert", desc: "Premium Desert Safari with BBQ Dinner." }, { day: 4, title: "Leisure", desc: "Free day for shopping or Miracle Garden." }, { day: 5, title: "Departure", desc: "Transfer to Airport." }] },
+            { id: 'dxb-02', name: "Dubai & Abu Dhabi Combo (6N/7D)", dest: "Dubai & Abu Dhabi", cat: "Middle East", duration: "7 Days", price: 58000, oldPrice: 65000, rating: 4.9, reviews: "1.2k", img: "https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&q=80", tag: "Luxury", itinerary: [{ day: 1, title: "Dubai Arrival", desc: "Check-in and Marina Walk." }, { day: 2, title: "City Highlights", desc: "Dubai Frame & Burj Khalifa." }, { day: 3, title: "Desert Safari", desc: "Evening Safari." }, { day: 4, title: "Abu Dhabi", desc: "Transfer, Grand Mosque & Louvre." }, { day: 5, title: "Yas Island", desc: "Ferrari World or Warner Bros." }, { day: 6, title: "Leisure", desc: "Relaxation." }, { day: 7, title: "Departure", desc: "Airport drop." }] },
+            
+            // SOUTH EAST ASIA
+            { id: 'sg-01', name: "Singapore Essentials (3N/4D)", dest: "Singapore", cat: "South East Asia", duration: "4 Days", price: 28500, oldPrice: 35000, rating: 4.7, reviews: "3.5k", img: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&q=80", tag: "Popular", itinerary: [{ day: 1, title: "Arrival & Night Safari", desc: "Private transfer to hotel. Evening Night Safari." }, { day: 2, title: "City Tour", desc: "Merlion, Chinatown, Little India." }, { day: 3, title: "Sentosa Island", desc: "Cable Car, Luge, Wings of Time." }, { day: 4, title: "Departure", desc: "Breakfast and airport drop." }] },
+            { id: 'sg-02', name: "Singapore Family Fun (5N/6D)", dest: "Singapore", cat: "South East Asia", duration: "6 Days", price: 48000, oldPrice: 55000, rating: 4.8, reviews: "1.8k", img: "https://images.unsplash.com/photo-1546271876-af6caec5fae5?auto=format&fit=crop&q=80", tag: "Family", itinerary: [{ day: 1, title: "Arrival", desc: "Airport Transfer." }, { day: 2, title: "Universal Studios", desc: "Full day pass." }, { day: 3, title: "Zoo & River Wonder", desc: "Wildlife parks." }, { day: 4, title: "Sentosa", desc: "S.E.A Aquarium." }, { day: 5, title: "Marina Bay", desc: "Skypark & Gardens." }, { day: 6, title: "Departure", desc: "Transfer." }] },
+            { id: 'th-01', name: "Phuket & Krabi Escapade (5N/6D)", dest: "Thailand", cat: "South East Asia", duration: "6 Days", price: 34000, oldPrice: 40000, rating: 4.7, reviews: "4.2k", img: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&q=80", tag: "Beaches", itinerary: [{ day: 1, title: "Krabi", desc: "Arrival & Leisure." }, { day: 2, title: "4 Islands Tour", desc: "Speedboat tour." }, { day: 3, title: "Phuket Transfer", desc: "Drive to Phuket." }, { day: 4, title: "Phi Phi Island", desc: "Full day excursion." }, { day: 5, title: "City Tour", desc: "Phuket highlights." }, { day: 6, title: "Departure", desc: "Fly out." }] },
+            { id: 'th-02', name: "Bangkok & Pattaya Tour (4N/5D)", dest: "Thailand", cat: "South East Asia", duration: "5 Days", price: 24500, oldPrice: 29000, rating: 4.6, reviews: "5.1k", img: "https://images.unsplash.com/photo-1508009603885-247a5054c256?auto=format&fit=crop&q=80", tag: "Value", itinerary: [{ day: 1, title: "Pattaya", desc: "Arrival in BKK, transfer to Pattaya. Alcazar Show." }, { day: 2, title: "Coral Island", desc: "Speedboat & Lunch." }, { day: 3, title: "Bangkok", desc: "Transfer & Temple Tour." }, { day: 4, title: "Safari World", desc: "Marine Park full day." }, { day: 5, title: "Departure", desc: "Airport drop." }] },
+            { id: 'vt-01', name: "Classic Vietnam (Hanoi & Halong) (4N/5D)", dest: "Vietnam", cat: "South East Asia", duration: "5 Days", price: 38000, oldPrice: 45000, rating: 4.9, reviews: "1.1k", img: "https://images.unsplash.com/photo-1557315360-6a350ab4eccd?auto=format&fit=crop&q=80", tag: "Heritage", itinerary: [{ day: 1, title: "Hanoi", desc: "Arrival & Old Quarter walking tour." }, { day: 2, title: "City Tour", desc: "Ho Chi Minh Mausoleum & Temple of Literature." }, { day: 3, title: "Halong Bay", desc: "Overnight Cruise." }, { day: 4, title: "Hanoi Return", desc: "Disembark and drive back." }, { day: 5, title: "Departure", desc: "Airport transfer." }] },
+            { id: 'bl-01', name: "Bali Romantic Getaway (5N/6D)", dest: "Bali, Indonesia", cat: "South East Asia", duration: "6 Days", price: 42000, oldPrice: 48000, rating: 4.9, reviews: "3.2k", img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&q=80", tag: "Couples", itinerary: [{ day: 1, title: "Ubud", desc: "Arrival & Private Villa Check-in." }, { day: 2, title: "Kintamani", desc: "Volcano view & Swing." }, { day: 3, title: "Seminyak", desc: "Transfer to beach resort." }, { day: 4, title: "Nusa Penida", desc: "West island day trip." }, { day: 5, title: "Uluwatu", desc: "Sunset temple & Kecak dance." }, { day: 6, title: "Departure", desc: "Fly home." }] },
+
+            // WORLD / OTHERS
+            { id: 'jp-01', name: "Japan Golden Route (7N/8D)", dest: "Japan", cat: "World", duration: "8 Days", price: 145000, oldPrice: 160000, rating: 4.9, reviews: "2.5k", img: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&q=80", tag: "Classic", itinerary: [{ day: 1, title: "Tokyo", desc: "Arrival." }, { day: 2, title: "Tokyo City", desc: "Shibuya, Asakusa." }, { day: 3, title: "Mt Fuji", desc: "Hakone & Fuji." }, { day: 4, title: "Kyoto", desc: "Bullet train." }, { day: 5, title: "Kyoto Temples", desc: "Fushimi Inari." }, { day: 6, title: "Osaka", desc: "Transfer." }, { day: 7, title: "Nara", desc: "Day trip." }, { day: 8, title: "Departure", desc: "Fly out." }] },
+            { id: 'ge-01', name: "Best of Georgia (Tbilisi & Kazbegi) (5N/6D)", dest: "Georgia", cat: "World", duration: "6 Days", price: 55000, oldPrice: 62000, rating: 4.7, reviews: "800", img: "https://images.unsplash.com/photo-1565018977116-e52296d19207?auto=format&fit=crop&q=80", tag: "Trending", itinerary: [{ day: 1, title: "Tbilisi", desc: "Arrival & Evening Stroll." }, { day: 2, title: "City Tour", desc: "Old Town & Cable Car." }, { day: 3, title: "Kazbegi", desc: "Mountains & Gergeti Trinity." }, { day: 4, title: "Mtskheta", desc: "Ancient capital." }, { day: 5, title: "Kakheti", desc: "Wine tasting region." }, { day: 6, title: "Departure", desc: "Airport." }] },
+            { id: 'az-01', name: "Baku City & Fire Mountain (4N/5D)", dest: "Azerbaijan", cat: "World", duration: "5 Days", price: 48000, oldPrice: 54000, rating: 4.6, reviews: "1.1k", img: "https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&q=80", tag: "Culture", itinerary: [{ day: 1, title: "Baku", desc: "Arrival & Flame Towers." }, { day: 2, title: "Old City", desc: "Maiden Tower & Palace." }, { day: 3, title: "Absheron", desc: "Fire Temple & Yanardag." }, { day: 4, title: "Gobustan", desc: "Mud Volcanoes." }, { day: 5, title: "Departure", desc: "Airport." }] },
+            { id: 'eu-01', name: "Swiss Paris Delight (6N/7D)", dest: "Europe", cat: "World", duration: "7 Days", price: 135000, oldPrice: 150000, rating: 4.8, reviews: "4.5k", img: "https://images.unsplash.com/photo-1499856871940-a09627c6dcf6?auto=format&fit=crop&q=80", tag: "Premium", itinerary: [{ day: 1, title: "Paris", desc: "Arrival & Seine Cruise." }, { day: 2, title: "City Tour", desc: "Eiffel Tower & Louvre." }, { day: 3, title: "Switzerland", desc: "Train to Zurich/Lucerne." }, { day: 4, title: "Mt Titlis", desc: "Snow excursion." }, { day: 5, title: "Interlaken", desc: "Day trip." }, { day: 6, title: "Zurich", desc: "City tour." }, { day: 7, title: "Departure", desc: "Fly out." }] },
+            { id: 'md-01', name: "Maldives Luxury Water Villa (3N/4D)", dest: "Maldives", cat: "World", duration: "4 Days", price: 85000, oldPrice: 95000, rating: 4.9, reviews: "2.8k", img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&q=80", tag: "Resort", itinerary: [{ day: 1, title: "Arrival", desc: "Speedboat to Resort." }, { day: 2, title: "Leisure", desc: "Water sports & Spa." }, { day: 3, title: "Relax", desc: "Sunset cruise." }, { day: 4, title: "Departure", desc: "Speedboat to airport." }] },
+            { id: 'sl-01', name: "Sri Lanka Wildlife & Heritage (5N/6D)", dest: "Sri Lanka", cat: "World", duration: "6 Days", price: 32000, oldPrice: 38000, rating: 4.7, reviews: "1.5k", img: "https://images.unsplash.com/photo-1586224371587-0b165bf2593b?auto=format&fit=crop&q=80", tag: "Nature", itinerary: [{ day: 1, title: "Colombo", desc: "Arrival." }, { day: 2, title: "Kandy", desc: "Temple of Tooth." }, { day: 3, title: "Nuwara Eliya", desc: "Tea Plantations." }, { day: 4, title: "Yala", desc: "National Park Safari." }, { day: 5, title: "Bentota", desc: "Beach." }, { day: 6, title: "Departure", desc: "Fly out." }] },
+
+            // INDIA
+            { id: 'in-kl', name: "Kerala Backwaters & Munnar (5N/6D)", dest: "Kerala, India", cat: "India", duration: "6 Days", price: 26000, oldPrice: 30000, rating: 4.8, reviews: "3.6k", img: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&q=80", tag: "Nature", itinerary: [{ day: 1, title: "Kochi", desc: "Arrival & Transfer to Munnar." }, { day: 2, title: "Munnar", desc: "Tea Gardens & Mattupetty Dam." }, { day: 3, title: "Thekkady", desc: "Spice Plantation & Periyar." }, { day: 4, title: "Alleppey", desc: "Houseboat stay." }, { day: 5, title: "Kochi", desc: "Fort Kochi Tour." }, { day: 6, title: "Departure", desc: "Airport drop." }] },
+            { id: 'in-mn', name: "Manali Snow Escapade (4N/5D)", dest: "Manali, India", cat: "India", duration: "5 Days", price: 16500, oldPrice: 20000, rating: 4.6, reviews: "4.1k", img: "https://images.unsplash.com/photo-1605649487212-4d4ce7bcbb6e?auto=format&fit=crop&q=80", tag: "Mountains", itinerary: [{ day: 1, title: "Arrival", desc: "Reach Manali & Local sightseeing." }, { day: 2, title: "Rohtang / Solang", desc: "Snow point excursion." }, { day: 3, title: "Kullu", desc: "Valley tour & Rafting." }, { day: 4, title: "Old Manali", desc: "Cafes & Hadimba Temple." }, { day: 5, title: "Departure", desc: "Drive back." }] },
+            { id: 'in-go', name: "Goa Beach & Beyond (3N/4D)", dest: "Goa, India", cat: "India", duration: "4 Days", price: 14000, oldPrice: 18000, rating: 4.5, reviews: "6.5k", img: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&q=80", tag: "Party", itinerary: [{ day: 1, title: "North Goa", desc: "Check-in & Baga Beach." }, { day: 2, title: "Sightseeing", desc: "Fort Aguada & Beaches." }, { day: 3, title: "South Goa", desc: "Churches & Mandovi Cruise." }, { day: 4, title: "Departure", desc: "Airport drop." }] },
+            { id: 'in-ks', name: "Kashmir Paradise (5N/6D)", dest: "Kashmir, India", cat: "India", duration: "6 Days", price: 22000, oldPrice: 28000, rating: 4.8, reviews: "2.1k", img: "https://images.unsplash.com/photo-1623164027299-967f815ccf8d?auto=format&fit=crop&q=80", tag: "Best Seller", itinerary: [{ day: 1, title: "Srinagar", desc: "Arrival & Shikara Ride." }, { day: 2, title: "Sonmarg", desc: "Glacier trip." }, { day: 3, title: "Gulmarg", desc: "Gondola & Snow." }, { day: 4, title: "Pahalgam", desc: "Betaab Valley." }, { day: 5, title: "Srinagar", desc: "Houseboat." }, { day: 6, title: "Departure", desc: "Fly out." }] }
+        ];
+
+        // MAJOR DESTINATIONS FOCUSING ON DUBAI & SEA
+        const DESTINATIONS = [
+            { name: 'Dubai', img: 'https://images.unsplash.com/photo-1512453979798-5ea904ac2294?auto=format&fit=crop&q=80' },
+            { name: 'Singapore', img: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&q=80' },
+            { name: 'Thailand', img: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&q=80' },
+            { name: 'Bali', img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&q=80' },
+            { name: 'Vietnam', img: 'https://images.unsplash.com/photo-1557315360-6a350ab4eccd?auto=format&fit=crop&q=80' },
+            { name: 'Japan', img: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&q=80' },
+            { name: 'Maldives', img: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&q=80' },
+            { name: 'Sri Lanka', img: 'https://images.unsplash.com/photo-1586224371587-0b165bf2593b?auto=format&fit=crop&q=80' },
+            { name: 'Europe', img: 'https://images.unsplash.com/photo-1499856871940-a09627c6dcf6?auto=format&fit=crop&q=80' },
+            { name: 'Azerbaijan', img: 'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&q=80' },
+            { name: 'Georgia', img: 'https://images.unsplash.com/photo-1565018977116-e52296d19207?auto=format&fit=crop&q=80' },
+            { name: 'Kerala', img: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&q=80' },
+            { name: 'Kashmir', img: 'https://images.unsplash.com/photo-1623164027299-967f815ccf8d?auto=format&fit=crop&q=80' },
+            { name: 'Goa', img: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&q=80' },
+        ];
+        const DESTINATION_IMAGE_POOLS = {
+    "Goa": [
+        "assets/activities/0cc2276690806f1e3a6f603d954f9aff2fabbee4.jpg",
+        "assets/activities/b26f57feb12b192348c76cf926ca1d9e8dd1e9a4.webp",
+        "assets/activities/bab6b96e4d7360af76fa6ea7b3c4ba7014aeb677.jpg",
+        "assets/activities/2fd9099b30fd2fa05b702604e4defe57854a6c2a.jpg",
+        "assets/activities/ee76aa8d99dcce84d63a185c135e502a044b249a.jpg",
+        "assets/activities/e9c649ad21c5032885377008bfe3870cdeefedfc.jpg",
+        "assets/activities/1c948fc4b2cc4063eb3a3b36fa039c7fabb3fa4b.jpg",
+        "assets/activities/29678a51555d080c27afd09279458474bcc4f3ec.jpg"
+    ],
+    "Manali": [
+        "assets/activities/12ef0574aa7880caa2fbed38e6cbab5f0dd1d35f.jpg",
+        "assets/activities/3c32658682d04fe033b1dc4f391ba7822c0f822e.jpg",
+        "assets/activities/20bfc091b81a1feaa73e0d28e331fa85ca38c682.jpg",
+        "assets/activities/cbc4be651b67b5d89a61ecebada093d8ae97e678.jpg",
+        "assets/activities/b3812db3590a46cfb79a9cfc02a80cd4cc9bccdd.jpg",
+        "assets/activities/40d729ddda19662e1163ed700ec096d01aff14f2.jpg",
+        "assets/activities/c0752786da940b0aefcf7728be0f7cccb486a4c4.jpg",
+        "assets/activities/de7314e34ed411336f606bcb18ca7dd16cc30958.jpg"
+    ],
+    "Kerala": [
+        "assets/activities/fallback.jpg).jpg",
+        "assets/activities/93af19a5844e018606963141073ce70344dfb8ae.jpg",
+        "assets/activities/d147d90c0d18389ffdaa39d876f35139b70c7592.jpg",
+        "assets/activities/94fac8b8f3e84f11a347faf2f97abd9f2d82eb74.jpg",
+        "assets/activities/6feb1be9f3bdb9d245e0cbc0cb957c289f9ee4f0.jpg",
+        "assets/activities/851df3cb2ae570956171e90ae61d9f415e86a88f.jpg",
+        "assets/activities/635132f473784b92dc519652bc74d3337bd45394.jpg",
+        "assets/activities/a48363ce140672cd8e4a6a8a1d07123c804d4c07.jpg"
+    ],
+    "Thailand": [
+        "assets/activities/17fb983cb11579bf94e8305366ccb6609493a084.jpg",
+        "assets/activities/3d4fee690f7d5907e38c8149c938b485ab7eda6e.jpg",
+        "assets/activities/b4e925c10858523a09f00173a97fabe7b1d9692e.jpg",
+        "assets/activities/3bb4f7caf5d88dbfecc257305cd8895f25a935eb.jpg",
+        "assets/activities/6201f360cec14db2b6f4ba0eb87252ad30da00c0.jpg",
+        "assets/activities/11344acf2a1f397f857e2846a71172ccb51792ee.jpg",
+        "assets/activities/e14f3fd4eefc4ef08150c1763bd3c34c189d36e8.jpg",
+        "assets/activities/35534046455b9b8deb15ee83532f5e0bab80ffcc.jpg"
+    ],
+    "Vietnam": [
+        "assets/activities/e237b81cfed243479e1dd003447a6711713fd94f.jpg",
+        "assets/activities/1d601e5a552b3efec0cd72c694b1bc37d986f914.jpg",
+        "assets/activities/fallback.jpg),%20Halong%20Bay.jpg",
+        "assets/activities/a13f493e2a576ac03629341078482c0d9fa74a6e.jpg",
+        "assets/activities/b795bfa11700f36a5904925f8aeea24390181f09.jpg",
+        "assets/activities/fallback.jpg),%20Halong%20Bay.jpg",
+        "assets/activities/8819f5c56aed5d2cc9d1287524d3eddb070d81ec.JPG",
+        "assets/activities/43f685d3b3d6c6c29adf5f436df63fcf63666790.jpg",
+        "assets/activities/0623e0ab7772192fe9d45ae554d985eb0851c3d5.jpg"
+    ],
+    "Singapore": [
+        "assets/activities/1fb13789c73d109c9b78092bddd15ea89160a6e3.jpg",
+        "assets/activities/b1b0c7e8b2b87d6c81a649997c7078419984667e.jpg",
+        "assets/activities/348aa7133a4bcd193c80efe953b571d50f6724ad.jpg",
+        "assets/activities/1dadef9f3387592f946eaf83296a3ae2322ee0bd.jpg",
+        "assets/activities/d85c5f2338bdc4ea9e86ef6de5a2dac62ea3e650.jpg",
+        "assets/activities/4ed9c2095e689a0a7000bb4ce41ed8edbecfb836.jpg",
+        "assets/activities/d343965031fd5019235e79dddf1967c7e7babba2.jpg",
+        "assets/activities/0c56953efb02bf015d36fc6461749672ae037b8d.jpg"
+    ],
+    "Bali": [
+        "assets/activities/fallback.jpg).jpg",
+        "assets/activities/59e3b476ac27a44ecd3f0ee7ab2ee48e4ec29408.jpg",
+        "assets/activities/1225d200d8affba78230465e35ed6cc05438896f.jpg",
+        "assets/activities/8be78bf83cdf2f4c65c441c4ab1672cd56285e05.jpg",
+        "assets/activities/fc2b806ef3889a4e00231628e8bab257ff41bd91.jpg",
+        "assets/activities/4fbe6e584d77237747f9fd4a2adcacd9772f785d.JPG",
+        "assets/activities/76b82713d457d30c9f20ab160ee0d98c3f5c8028.jpg",
+        "assets/activities/ab4121e5eadb13acf350f9b196e83d8167c55b2e.webp"
+    ],
+    "Maldives": [
+        "assets/activities/593afb6d0ef7b3e8dd25d8969b61abc7b37f04e2.jpg",
+        "assets/activities/a84e576eeb3f2e436ea5f7d9e89885c5420e05f8.jpg",
+        "assets/activities/e5a52bd8ed2a09f26a48bf10cf7cb2f07146597e.jpg",
+        "assets/activities/0be522db5f8375727f7276e8ffc10e2280a8c6f0.jpg",
+        "assets/activities/037b76280e39afe630508b89a34404220acca18f.jpg",
+        "assets/activities/849758858a89948b9908f2632749d451f92cf823.jpg",
+        "assets/activities/e2711ffda4cf4fb98c4a41d623e85380dde18fc4.jpg",
+        "assets/activities/95bcbb86d120f3b2c018ec3e3b50d01f75c933f1.jpg"
+    ],
+    "Switzerland": [
+        "assets/activities/fallback.jpg).jpg",
+        "assets/activities/d3542d7ccbeede165a6fd429cd534b2f73f947b0.jpg",
+        "assets/activities/51fcf73c1e9d3bdcd76eb225c7714593ad96d207.jpg",
+        "assets/activities/12b9d3856547197cbbfef3851aff0136f196d326.jpg",
+        "assets/activities/42dc02e79a09dfc78c3b5a759145b41c2e953542.jpg",
+        "assets/activities/71459e05293aa97dbe68b066e00038d7c2aa081a.jpg",
+        "assets/activities/49243a092c64142a2a83ea4c667bdc66e6c76609.jpg",
+        "assets/activities/b1039f0e3ef57c96401be7d17b40dd05f0087f82.jpg"
+    ],
+    "Dubai": [
+        "assets/activities/fallback.jpg).jpg?w=360&dpr=2",
+        "assets/activities/e2879d1928274d87e50d9009f755c83e83730558.jpg",
+        "assets/activities/efe73a27dc894a1664c10161ba66ecbecc2bed03.jpg",
+        "assets/activities/e8aab5708856cc471599855695a4ff5e532defab.jpg",
+        "assets/activities/f4db97fadc4082b1d9fec0a88bd84559ebb16f91.jpg",
+        "assets/activities/033d694b94e4917ccaa3be6df31b7a47aedaa0c2.jpg",
+        "assets/activities/143de0b20a7f412b1da2b7864c338cc6ceff3f16.jpg",
+        "assets/activities/e516cb7897be2b523ca46f2187ed671e41e930d0.jpg"
+    ],
+    "Europe": [
+        "assets/activities/0a98fe69d027221d93686bc0f48e0160535ce978.jpg",
+        "assets/activities/b842d63856028efe2c099e46d34062fc5bf29545.jpg",
+        "assets/activities/9c86e1f117159893f7beabb507544de5e1583779.jpg",
+        "assets/activities/31a08ad0047b050bef720f65a43ab827e8e203f8.jpg",
+        "assets/activities/f69057c763d42286399be4dc68325b477e89d32a.jpg",
+        "assets/activities/e11ce7f3e813107c9cc7dab987611c502afe3264.jpg",
+        "assets/activities/d0bdf3db98da11373084f41843aaac8fd15a0918.jpg",
+        "assets/activities/28baa0fb0e39d858e01853573aa110f2b384454e.jpg"
+    ],
+    "Georgia": [
+        "assets/activities/01bfd387e09cd3b32985bafc6472e8a81baa48f9.jpg",
+        "assets/activities/e52b1b1f46f10c442f1c526d228e6bde1b4ebd3d.jpg",
+        "assets/activities/08dd965410347774cb48797bff73df04b050df8c.jpg",
+        "assets/activities/88c1551e079a56d47aa6455fd6b92eab7fb3f7be.jpg",
+        "assets/activities/556961f6ca5ca94c3b6124fb50b53f8f08a001b6.jpg",
+        "assets/activities/5ff4cb4e94674285ab1e7ac5e797760fb9af1ef7.jpg",
+        "assets/activities/6d3f1236cb4c283183a5dab79da0714d761a42cc.jpg",
+        "assets/activities/ba1e2bd141844cc6c6c91134ecf901dd43de2b80.jpg"
+    ]
+};
+        const CURATED_DESTINATIONS = [
+    {
+        "key":  "Goa",
+        "cat":  "India",
+        "label":  "Goa",
+        "search":  "Goa"
+    },
+    {
+        "key":  "Manali",
+        "cat":  "India",
+        "label":  "Manali",
+        "search":  "Manali"
+    },
+    {
+        "key":  "Kerala",
+        "cat":  "India",
+        "label":  "Kerala",
+        "search":  "Kerala"
+    },
+    {
+        "key":  "Thailand",
+        "cat":  "South East Asia",
+        "label":  "Thailand",
+        "search":  "Thailand"
+    },
+    {
+        "key":  "Vietnam",
+        "cat":  "South East Asia",
+        "label":  "Vietnam",
+        "search":  "Vietnam"
+    },
+    {
+        "key":  "Singapore",
+        "cat":  "South East Asia",
+        "label":  "Singapore",
+        "search":  "Singapore"
+    },
+    {
+        "key":  "Bali",
+        "cat":  "South East Asia",
+        "label":  "Bali",
+        "search":  "Bali"
+    },
+    {
+        "key":  "Maldives",
+        "cat":  "World",
+        "label":  "Maldives",
+        "search":  "Maldives"
+    },
+    {
+        "key":  "Switzerland",
+        "cat":  "World",
+        "label":  "Switzerland",
+        "search":  "Switzerland"
+    },
+    {
+        "key":  "Dubai",
+        "cat":  "Middle East",
+        "label":  "Dubai",
+        "search":  "Dubai"
+    },
+    {
+        "key":  "Europe",
+        "cat":  "World",
+        "label":  "Europe",
+        "search":  "Europe"
+    },
+    {
+        "key":  "Georgia",
+        "cat":  "World",
+        "label":  "Georgia",
+        "search":  "Georgia"
+    }
+];
+const CURATED_VARIANTS = [
+    {
+        "code":  "essential",
+        "label":  "Essentials",
+        "nights":  3,
+        "days":  4,
+        "tag":  "Popular",
+        "mult":  1
+    },
+    {
+        "code":  "comfort",
+        "label":  "Comfort Escape",
+        "nights":  4,
+        "days":  5,
+        "tag":  "Best Seller",
+        "mult":  1.12
+    },
+    {
+        "code":  "premium",
+        "label":  "Premium Journey",
+        "nights":  5,
+        "days":  6,
+        "tag":  "Premium",
+        "mult":  1.24
+    },
+    {
+        "code":  "culture",
+        "label":  "Culture Trail",
+        "nights":  4,
+        "days":  5,
+        "tag":  "Culture",
+        "mult":  1.08
+    },
+    {
+        "code":  "family",
+        "label":  "Family Delight",
+        "nights":  5,
+        "days":  6,
+        "tag":  "Family",
+        "mult":  1.18
+    },
+    {
+        "code":  "signature",
+        "label":  "Signature Holiday",
+        "nights":  6,
+        "days":  7,
+        "tag":  "Luxury",
+        "mult":  1.36
+    }
+];
+
+        const COMPANY_REVIEWS = [
+            {
+                name: 'Aayushi Mehra',
+                city: 'Delhi',
+                rating: 5,
+                text: 'From visa support to hotels, everything was smooth. The on-trip response time was excellent and we felt fully supported.'
+            },
+            {
+                name: 'Rohan Gupta',
+                city: 'Pune',
+                rating: 5,
+                text: 'Our Dubai itinerary was perfectly paced with premium stays and clear coordination. Pricing was transparent and service was reliable.'
+            },
+            {
+                name: 'Nivedita Sen',
+                city: 'Kolkata',
+                rating: 5,
+                text: 'The team customized our family holiday exactly as requested. Transfers, local activities, and support were handled professionally.'
+            },
+            {
+                name: 'Karan Malhotra',
+                city: 'Gurugram',
+                rating: 5,
+                text: 'Great planning and zero confusion during travel. The itinerary quality and destination recommendations were genuinely strong.'
+            },
+            {
+                name: 'Sneha Iyer',
+                city: 'Bengaluru',
+                rating: 5,
+                text: 'Booking process was fast, and the support team stayed available throughout the trip. I will book my next international plan here.'
+            },
+            {
+                name: 'Ishita Arora',
+                city: 'Mumbai',
+                rating: 5,
+                text: 'Hotels and sightseeing flow were exactly what we wanted. This felt like a premium travel experience end to end.'
+            }
+        ];
+// --- 2. STATE ---
+        let state = {
+            search: '',
+            category: 'All',
+            activeTour: null,
+            activityDestination: 'Goa',
+            selectedDestination: '',
+            collectionExpandKey: '',
+            adults: 2,
+            kids: 0,
+            bookingDate: '2026-03-01',
+            isCustomPay: false,
+            customCode: '',
+            customDeposit: 0
+        };
+        const reviewCarousel = { index: 0, total: 0, timer: null };
+
+        const inrFormatter = new Intl.NumberFormat('en-IN');
+                function formatINR(value = 0) {
+            return `\u20B9 ${inrFormatter.format(Math.round(value))}`;
+        }
+        const PRICE_NOTE_TEXT = '(Excl. 5% GST + 5% TCS)';
+
+        function applyMarkup(value, rate = 0.08) {
+            if (typeof value !== 'number' || Number.isNaN(value)) return null;
+            return Math.round(value * (1 + rate));
+        }
+
+        function destinationTokens(destination = '') {
+            return String(destination)
+                .split(',')
+                .flatMap((segment) => segment.split('&'))
+                .flatMap((segment) => segment.split('/'))
+                .map((segment) => segment.trim())
+                .filter(Boolean);
+        }
+
+        function canonicalDestination(destination = '') {
+            const source = String(destination).trim().toLowerCase();
+            const match = CURATED_DESTINATIONS.find((item) => source === item.key.toLowerCase() || source.includes(item.key.toLowerCase()));
+            if (match) return match.key;
+
+            const tokens = destinationTokens(destination);
+            for (const token of tokens) {
+                const tokenLower = token.toLowerCase();
+                const tokenMatch = CURATED_DESTINATIONS.find((item) => tokenLower === item.key.toLowerCase() || tokenLower.includes(item.key.toLowerCase()));
+                if (tokenMatch) return tokenMatch.key;
+            }
+            return '';
+        }
+
+        function primaryDestinationLabel(destination = '') {
+            return canonicalDestination(destination) || destinationTokens(destination)[0] || String(destination).trim() || 'World';
+        }
+
+        function resolveDestinationImage(destination = '', fallback = '', index = 0) {
+            const key = canonicalDestination(destination) || primaryDestinationLabel(destination);
+            const pool = DESTINATION_IMAGE_POOLS[key] || [];
+            if (pool.length) {
+                const safeIndex = Math.abs(index) % pool.length;
+                return pool[safeIndex];
+            }
+            return fallback || 'https://upload.wikimedia.org/wikipedia/commons/e/e4/Dubai_skyline_unsplash.jpg';
+        }
+
+        const DESTINATION_ACTIVITY_MAP = {
+            Goa: ['North Goa Beach Belt', 'Fort Aguada', 'Mandovi Sunset Cruise', 'South Goa Churches', 'Dudhsagar Region'],
+            Manali: ['Solang Valley', 'Atal Tunnel Circuit', 'Old Manali Walk', 'Kullu Riverside', 'Naggar Castle'],
+            Kerala: ['Munnar Tea Estates', 'Alleppey Backwaters', 'Thekkady Spice Trail', 'Fort Kochi Heritage', 'Kovalam Coastline'],
+            Thailand: ['Bangkok Temples', 'Phuket Islands', 'Pattaya Coral Coast', 'Chiang Mai Culture', 'Floating Market Experience'],
+            Vietnam: ['Hanoi Old Quarter', 'Halong Bay Cruise', 'Da Nang Highlights', 'Ho Chi Minh City', 'Ninh Binh Landscape'],
+            Singapore: ['Marina Bay', 'Gardens by the Bay', 'Sentosa Island', 'Universal Studios Area', 'Little India & Chinatown'],
+            Bali: ['Ubud Cultural Belt', 'Nusa Penida Coast', 'Tanah Lot Temple', 'Uluwatu Cliffside', 'Seminyak Beachfront'],
+            Maldives: ['Private Island Beach', 'Lagoon Snorkel Zone', 'Sunset Dolphin Cruise', 'Water Villa Leisure', 'Sandbank Excursion'],
+            Switzerland: ['Zurich Old Town', 'Interlaken Views', 'Jungfrau Region', 'Lucerne Lakefront', 'Grindelwald Valley'],
+            Dubai: ['Downtown Dubai', 'Desert Safari Zone', 'Dubai Marina', 'Palm Jumeirah', 'Old Dubai Souks'],
+            Europe: ['Paris Landmarks', 'Swiss Alpine Stretch', 'Italian Heritage Quarter', 'Central Europe Streets', 'Scenic Rail Route'],
+            Georgia: ['Tbilisi Old Town', 'Kazbegi Mountains', 'Ananuri Fortress', 'Batumi Boulevard', 'Mtskheta Heritage']
+        };
+
+        const ACTIVITY_MAP = {
+            Goa: [
+                "Enjoy Water Sports At Baga Beach",
+                "Try Your Luck At Casino Cruise",
+                "Stroll Around Tito's Street",
+                "Have Fun At Dudhsagar Falls",
+                "Visit Anjuna Flea Market",
+                "Visit Dil Chahta Hai Fort"
+            ],
+            Manali: [
+                "Stroll at Mall Road",
+                "Experience Paragliding",
+                "Explore Old Manali",
+                "Visit Hidimba Devi Temple",
+                "Go for Trekking at Bhrigu Lake",
+                "Rafting"
+            ],
+            Kerala: [
+                "Trek to the Peak of Meesapulimala",
+                "Go Paragliding over the Hills of Vagamon",
+                "Kayak Through the Backwaters of Kollam",
+                "Enjoy Bamboo Rafting in Periyar Tiger Reserve",
+                "Try Rock Climbing at Thenmala",
+                "Witness the Grand Theyyam Ritual in North Kerala"
+            ],
+            Dubai: [
+                "Visit the Burj Khalifa",
+                "Visit Dubai Miracle Garden",
+                "Visit Dubai Aquarium & Underwater Zoo",
+                "Visit Dubai Mall",
+                "Desert Safari with BBQ Dinner (Must Try)",
+                "Enjoy Lake Ride at Dubai Fountain"
+            ],
+            Thailand: [
+                "Take a Ferry Ride to James Bond Island, Phuket",
+                "Chao Phraya Cruise Dinner, Bangkok",
+                "Visit Floating Market, Bangkok",
+                "Witness the Marine Life at Underwater World Pattaya",
+                "Visit Dolphin World",
+                "Go For a Wonderful Ayutthaya Day Tour"
+            ],
+            Vietnam: [
+                "Visit Hoi An Ancient Town",
+                "Cruise at Halong Bay",
+                "Cruise the Mekong Delta",
+                "Kayaking in Saigon River",
+                "Explore Vietnam Military History Museum",
+                "Visit the Temple of Literature"
+            ],
+            Bali: [
+                "Soar Above the Jungle on the Bali Swing",
+                "Trek to Mount Batur",
+                "Witness the Beautiful Tegenungan Waterfall",
+                "Marvel at Tanah Lot Temple",
+                "Explore Bali Safari and Marine Park",
+                "Surfing at Kuta"
+            ],
+            Maldives: [
+                "Scuba Diving at Maaya Thila",
+                "Enjoy Sunset Cruise",
+                "Visit Glowing Beach on Vaadhoo Island",
+                "Surfing in the Maldives",
+                "Indulge in Spa Treatment at Adaaran Prestige Vadoo",
+                "Stay in an Overwater Bungalow like Six Senses Laamu"
+            ],
+            Switzerland: [
+                "Take A Zurich Old Town Walking Tour",
+                "Take A Fun Tuk-Tuk Tour",
+                "Enjoy The Beauty Of Rhine Falls",
+                "Marvel At The Swiss National Museum",
+                "Cruise The Skies In Uetliberg",
+                "Take A Cruise On The Limmat River"
+            ],
+            Europe: [
+                "View the Northern Lights in Iceland",
+                "Hop on the Iconic Bus Ride in London",
+                "Fall in Love at the Eiffel Tower in Paris",
+                "Enjoy the Alps with a Train Ride to Jungfraujoch to Interlaken",
+                "Go for a Thermal Bath in Budapest",
+                "Marvel the Architecture of the Colosseum in Rome"
+            ]
+        };
+
+        const ACTIVITY_CATALOG = Object.fromEntries(
+            Object.entries(ACTIVITY_MAP).map(([dest, list], destIdx) => [
+                dest,
+                list.map((title, idx) => ({
+                    title,
+                    dest,
+                    img: resolveDestinationImage(dest, '', idx + 4),
+                    price: 1800 + (destIdx * 250) + (idx * 200),
+                    provider: 'Klook'
+                }))
+            ])
+        );
+
+        const STAY_STYLE_BY_VARIANT = {
+            essential: 'Comfort 3-star stay',
+            comfort: 'Premium 4-star stay',
+            premium: '4-star superior stay',
+            culture: 'Boutique heritage stay',
+            family: 'Family-friendly resort stay',
+            signature: 'Luxury 5-star stay'
+        };
+
+        function destinationActivities(destinationName = '') {
+            const key = canonicalDestination(destinationName) || destinationName;
+            return DESTINATION_ACTIVITY_MAP[key] || [
+                `${destinationName} City Highlights`,
+                `${destinationName} Scenic Excursion`,
+                `${destinationName} Cultural Quarter`,
+                `${destinationName} Leisure Walk`,
+                `${destinationName} Signature Experience`
+            ];
+        }
+
+        function resolveActivityDestination(destinationName = '') {
+            const key = canonicalDestination(destinationName) || primaryDestinationLabel(destinationName) || destinationName;
+            if (!key) return '';
+            const match = CURATED_DESTINATIONS.find((dest) => dest.key.toLowerCase() === key.toLowerCase() || dest.label.toLowerCase() === key.toLowerCase());
+            return match ? match.key : '';
+        }
+
+        function buildActivityItems(destinationName = '') {
+            const key = resolveActivityDestination(destinationName) || state.activityDestination;
+            const catalogList = ACTIVITY_CATALOG[key];
+            const activityList = ACTIVITY_MAP[key];
+            let list = [];
+            let source = 'Curated';
+
+            if (catalogList && catalogList.length) {
+                list = catalogList;
+                source = 'Klook';
+            } else if (activityList && activityList.length) {
+                list = activityList;
+                source = 'Glider';
+            } else {
+                list = destinationActivities(key);
+                source = 'Curated';
+            }
+
+            return list.map((item, idx) => {
+                if (typeof item === 'string') {
+                    return {
+                        title: item,
+                        dest: key,
+                        source,
+                        img: resolveDestinationImage(key, '', idx + 4),
+                        price: null
+                    };
+                }
+                const title = item.title || item.name || 'Activity';
+                const basePrice = typeof item.price === 'number' ? item.price : null;
+                return {
+                    title,
+                    dest: key,
+                    source: item.provider || source,
+                    img: item.img || resolveDestinationImage(key, '', idx + 4),
+                    price: basePrice
+                };
+            });
+        }
+
+        function activityDisplayPrice(item) {
+            if (!item || typeof item.price !== 'number') return null;
+            return applyMarkup(item.price, 0.08);
+        }
+
+        function renderActivityDestinations() {
+            const container = document.getElementById('activity-destinations');
+            if (!container) return;
+            const activeKey = resolveActivityDestination(state.activityDestination);
+            container.innerHTML = CURATED_DESTINATIONS.map((dest) => {
+                const isActive = activeKey === dest.key;
+                const style = isActive
+                    ? 'bg-brand text-white border-brand shadow-sm'
+                    : 'bg-white text-gray-600 border-gray-200 hover:border-brand hover:text-brand';
+                return `
+                    <button class="px-3 py-1.5 rounded-full text-xs font-semibold border transition ${style}" onclick="setActivityDestination('${escapeJsString(dest.label)}')">
+                        ${escapeHtml(dest.label)}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderActivities(destinationName = '') {
+            const grid = document.getElementById('activity-grid');
+            const title = document.getElementById('activity-title');
+            const subtitle = document.getElementById('activity-subtitle');
+            if (!grid || !title || !subtitle) return;
+
+            const key = resolveActivityDestination(destinationName) || resolveActivityDestination(state.activityDestination) || CURATED_DESTINATIONS[0].key;
+            state.activityDestination = key;
+
+            const items = buildActivityItems(key);
+            const isHome = document.body.classList.contains('page-home');
+            const sortedByPrice = [...items].sort((a, b) => {
+                const priceA = activityDisplayPrice(a);
+                const priceB = activityDisplayPrice(b);
+                return (priceA ?? Number.MAX_SAFE_INTEGER) - (priceB ?? Number.MAX_SAFE_INTEGER);
+            });
+            const visibleItems = isHome ? sortedByPrice.slice(0, 1) : items;
+            title.innerText = `Top Activities in ${key}`;
+            subtitle.innerText = ACTIVITY_MAP[key]
+                ? 'Glider-curated activity picks for this destination.'
+                : 'Curated highlights aligned to your selected destination.';
+
+            grid.innerHTML = visibleItems.map((item, idx) => {
+                const displayPrice = activityDisplayPrice(item);
+                const priceHtml = displayPrice
+                    ? `<p class="text-base font-black text-brand mt-1">${formatINR(displayPrice)}</p><p class="price-note">${PRICE_NOTE_TEXT}</p>`
+                    : `<p class="text-xs text-gray-500 mt-1">Price on request</p><p class="price-note">${PRICE_NOTE_TEXT}</p>`;
+
+                return `
+                <article class="bg-white rounded-2xl overflow-hidden border border-blue-100 shadow-sm hover:shadow-lg transition group">
+                    <div class="relative h-40 overflow-hidden">
+                        <img src="${normalizeImageUrl(item.img, 900)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-label="${escapeHtml(item.dest)}" onerror="handleTileImageError(this, item.dest)">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-black/0 to-transparent"></div>
+                        <span class="absolute top-3 left-3 bg-white/90 text-blue-900 text-[10px] font-extrabold uppercase tracking-widest px-2 py-1 rounded-md">${escapeHtml(item.dest)}</span>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-blue-700">${item.source}</p>
+                        <h3 class="text-[15px] font-bold text-gray-900 mt-2 leading-tight line-clamp-2">${escapeHtml(item.title)}</h3>
+                        <p class="text-xs text-gray-500 mt-1">Handpicked activity for ${escapeHtml(item.dest)}</p>
+                        ${priceHtml}
+                    </div>
+                </article>
+            `;
+            }).join('');
+        }
+
+        function setActivityDestination(destinationName = '') {
+            const key = resolveActivityDestination(destinationName);
+            if (key) {
+                state.activityDestination = key;
+            }
+            renderActivities(state.activityDestination);
+            renderActivityDestinations();
+        }
+
+        function toursForDestination(destinationName = '') {
+            const key = resolveActivityDestination(destinationName);
+            if (!key) return [];
+            return INVENTORY.filter((tour) => resolveActivityDestination(tour.dest) === key);
+        }
+
+        function renderGliderSelect(destinationName = '') {
+            const section = document.getElementById('glider-select');
+            if (!section) return;
+
+            const key = resolveActivityDestination(destinationName);
+            if (!key) {
+                section.classList.add('hidden');
+                const activitiesSection = document.getElementById('activities-section');
+                if (activitiesSection) activitiesSection.classList.remove('hidden');
+                return;
+            }
+
+            state.selectedDestination = key;
+            section.classList.remove('hidden');
+
+            const activitiesSection = document.getElementById('activities-section');
+            if (activitiesSection) activitiesSection.classList.add('hidden');
+
+            const tours = toursForDestination(key);
+            const tourContainer = document.getElementById('glider-select-tours');
+            const tourCount = document.getElementById('glider-select-tour-count');
+            const title = document.getElementById('glider-select-title');
+            const subtitle = document.getElementById('glider-select-subtitle');
+            const activityContainer = document.getElementById('glider-select-activities');
+            if (title) title.innerText = `${key} Spotlight`;
+            if (subtitle) subtitle.innerText = `Top tours and activities curated for ${key}.`;
+            if (tourCount) tourCount.innerText = `${tours.length} tours`;
+
+            if (tourContainer) {
+                if (tours.length === 0) {
+                    tourContainer.innerHTML = `
+                        <div class="col-span-full bg-white border border-blue-100 rounded-xl p-4 text-sm text-gray-500">
+                            No tours found for ${escapeHtml(key)} yet. Try another destination.
+                        </div>
+                    `;
+                } else {
+                    tourContainer.innerHTML = tours.slice(0, 4).map((t) => `
+                        <button onclick="openTour('${t.id}')" class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer group flex flex-col text-left focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2">
+                            <div class="relative h-32 overflow-hidden flex-shrink-0 w-full">
+                                <img src="${t.img}" alt="${escapeHtml(t.name)}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-label="${escapeHtml(t.dest)}" onerror="handleTileImageError(this, t.dest)">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent"></div>
+                                ${t.tag ? `<div class="absolute bottom-3 left-3 bg-brand text-white text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded shadow-md">${t.tag}</div>` : ''}
+                            </div>
+                            <div class="p-4 flex flex-col flex-grow justify-between">
+                                <div>
+                                    <h3 class="text-[14px] font-bold text-gray-900 line-clamp-2 leading-tight group-hover:text-brand transition">${escapeHtml(t.name)}</h3>
+                                    <p class="text-[11px] text-blue-800/90 font-semibold mt-2 tracking-wide">${t.duration} | ${escapeHtml(t.dest)}</p>
+                                </div>
+                                <div class="mt-3 pt-3 border-t border-gray-100 flex justify-between items-end">
+                                    <div>
+                                        <p class="text-[11px] text-gray-400 line-through mb-0.5">${formatINR(t.oldPrice)}</p>
+                                        <p class="text-base font-black text-brand leading-none">${formatINR(t.price)}</p>
+                                    </div>
+                                    <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-white transition">
+                                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </button>
+                    `).join('');
+                }
+            }
+
+            if (activityContainer) {
+                const activities = buildActivityItems(key).slice(0, 4);
+                activityContainer.innerHTML = activities.map((item) => {
+                    const displayPrice = activityDisplayPrice(item);
+                    const priceHtml = displayPrice
+                        ? `<p class="text-sm font-black text-brand mt-1">${formatINR(displayPrice)}</p><p class="price-note">${PRICE_NOTE_TEXT}</p>`
+                        : `<p class="text-xs text-gray-500 mt-1">Price on request</p><p class="price-note">${PRICE_NOTE_TEXT}</p>`;
+
+                    return `
+                    <article class="bg-white rounded-2xl overflow-hidden border border-blue-100 shadow-sm hover:shadow-lg transition group">
+                        <div class="relative h-32 overflow-hidden">
+                            <img src="${normalizeImageUrl(item.img, 900)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-label="${escapeHtml(item.dest)}" onerror="handleTileImageError(this, item.dest)">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-black/0 to-transparent"></div>
+                            <span class="absolute top-3 left-3 bg-white/90 text-blue-900 text-[10px] font-extrabold uppercase tracking-widest px-2 py-1 rounded-md">${escapeHtml(item.dest)}</span>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-blue-700">${item.source}</p>
+                            <h3 class="text-[14px] font-bold text-gray-900 mt-2 leading-tight line-clamp-2">${escapeHtml(item.title)}</h3>
+                            ${priceHtml}
+                        </div>
+                    </article>
+                `;
+                }).join('');
+            }
+
+        }
+
+        function clearGliderSelect() {
+            state.selectedDestination = '';
+            const section = document.getElementById('glider-select');
+            if (section) section.classList.add('hidden');
+            const activitiesSection = document.getElementById('activities-section');
+            if (activitiesSection) activitiesSection.classList.remove('hidden');
+            state.search = '';
+            document.getElementById('nav-search').value = '';
+            if (document.getElementById('hero-search')) {
+                document.getElementById('hero-search').value = '';
+            }
+            document.getElementById('grid-title').innerText = state.category === 'All'
+                ? `All Premium Tours (${INVENTORY.length} itineraries)`
+                : `${state.category} Tours`;
+            renderGrid();
+        }
+
+        function itineraryMeals(variantCode = '', dayIndex = 0, totalDays = 0) {
+            const meals = [];
+            if (dayIndex > 0) meals.push('Breakfast');
+            if (dayIndex === 0) meals.push('Dinner');
+            if (variantCode === 'premium' || variantCode === 'signature' || dayIndex % 2 === 0) meals.push('Dinner');
+            if ((variantCode === 'family' || variantCode === 'signature') && dayIndex > 0 && dayIndex < totalDays - 1 && dayIndex % 3 === 1) meals.push('Lunch');
+            return [...new Set(meals)];
+        }
+
+        function buildTourHighlights(destinationName, variant) {
+            const activities = destinationActivities(destinationName);
+            const stayStyle = STAY_STYLE_BY_VARIANT[variant.code] || 'Handpicked stay';
+            return [
+                `${variant.nights}N/${variant.days}D curated route`,
+                `${stayStyle}`,
+                'Private transfers & local assistance',
+                'Balanced sightseeing + leisure days',
+                ...activities.slice(0, 3)
+            ];
+        }
+
+        function buildItineraryItems(destinationName, variant) {
+            const focus = destinationName === 'Europe' ? 'Europe Highlights' : destinationName;
+            const activities = destinationActivities(destinationName);
+            const stayStyle = STAY_STYLE_BY_VARIANT[variant.code] || 'Handpicked stay';
+            const totalDays = variant.days;
+
+            return Array.from({ length: totalDays }, (_, idx) => {
+                const day = idx + 1;
+
+                if (idx === 0) {
+                    return {
+                        day,
+                        title: `Arrival in ${focus}`,
+                        desc: `Meet and greet on arrival, private transfer, and relaxed check-in to begin your ${focus} holiday.`,
+                        morning: `Arrive at ${focus} and connect with your local trip host.`,
+                        afternoon: `Private transfer to hotel and flexible check-in with time to refresh.`,
+                        evening: `Orientation walk or waterfront leisure depending on arrival time.`,
+                        meals: itineraryMeals(variant.code, idx, totalDays),
+                        stay: `${stayStyle} in ${focus}`,
+                        transfer: 'Airport/railway pickup with private transfer assistance.',
+                        highlights: ['Arrival assistance', 'Hotel check-in support', 'Welcome orientation'],
+                        note: 'Room allocation follows hotel standard check-in timelines.'
+                    };
+                }
+
+                if (idx === totalDays - 1) {
+                    return {
+                        day,
+                        title: `Departure from ${focus}`,
+                        desc: `Conclude your journey with smooth checkout and assisted transfer for onward travel.`,
+                        morning: 'Breakfast, checkout formalities, and final local shopping window.',
+                        afternoon: 'Private transfer to airport/railway station for onward journey.',
+                        evening: 'Tour completion with destination support until drop-off.',
+                        meals: itineraryMeals(variant.code, idx, totalDays),
+                        stay: 'Checkout day',
+                        transfer: 'Departure transfer with end-to-end coordination.',
+                        highlights: ['Hassle-free checkout', 'On-time departure transfer', 'Trip closure support'],
+                        note: 'Keep passports/IDs and vouchers handy for checkout and departure.'
+                    };
+                }
+
+                const activityA = activities[((idx - 1) * 2) % activities.length];
+                const activityB = activities[((idx - 1) * 2 + 1) % activities.length];
+                const sunsetPlan = activities[((idx - 1) * 2 + 2) % activities.length];
+
+                return {
+                    day,
+                    title: `${activityA} & ${activityB}`,
+                    desc: `A guided sightseeing day focused on ${activityA} and ${activityB}, with evening time around ${sunsetPlan}.`,
+                    morning: `Post breakfast, proceed for guided exploration of ${activityA} with key photo stops.`,
+                    afternoon: `Continue to ${activityB} with curated experiences and local recommendations.`,
+                    evening: `Unwind near ${sunsetPlan} followed by free time for dinner and shopping.`,
+                    meals: itineraryMeals(variant.code, idx, totalDays),
+                    stay: `${stayStyle} in ${focus}`,
+                    transfer: 'Private AC transfers for scheduled sightseeing sectors.',
+                    highlights: [activityA, activityB, sunsetPlan],
+                    note: idx === Math.floor(totalDays / 2) ? 'Activity sequence may adjust based on weather/entry slots.' : ''
+                };
+            });
+        }
+
+        function buildCuratedInventory() {
+            const generated = [];
+            const catBase = {
+                'India': 19000,
+                'South East Asia': 31000,
+                'Middle East': 39000,
+                'World': 56000
+            };
+
+            CURATED_DESTINATIONS.forEach((dest, dIdx) => {
+                CURATED_VARIANTS.forEach((variant, vIdx) => {
+                    const base = (catBase[dest.cat] || 32000) + (dIdx * 1300) + (vIdx * 1700);
+                    const price = Math.round((base * variant.mult) / 500) * 500;
+                    const oldPrice = Math.round((price * 1.22) / 500) * 500;
+                    const rating = Number((4.6 + ((dIdx + vIdx) % 4) * 0.1).toFixed(1));
+                    const reviews = `${1 + ((dIdx * 2 + vIdx) % 8)}.${(dIdx + vIdx) % 9}k`;
+
+                    generated.push({
+                        id: `pkg-${dest.key.toLowerCase()}-${variant.code}`,
+                        name: `${dest.label} ${variant.label} (${variant.nights}N/${variant.days}D)`,
+                        dest: dest.label,
+                        cat: dest.cat,
+                        duration: `${variant.days} Days`,
+                        price,
+                        oldPrice,
+                        rating,
+                        reviews,
+                        img: resolveDestinationImage(dest.key, '', vIdx + dIdx),
+                        tag: variant.tag,
+                        highlights: buildTourHighlights(dest.label, variant),
+                        itinerary: buildItineraryItems(dest.label, variant)
+                    });
+                });
+            });
+
+            return generated;
+        }
+
+        function getFeaturedDestinations(limit = 21) {
+            return CURATED_DESTINATIONS.slice(0, limit).map((dest) => ({
+                name: dest.label,
+                img: resolveDestinationImage(dest.key, '', 0)
+            }));
+        }
+
+        const CURATED_INVENTORY = buildCuratedInventory();
+        INVENTORY.length = 0;
+        INVENTORY.push(...CURATED_INVENTORY);
+        DESTINATIONS.length = 0;
+        DESTINATIONS.push(...getFeaturedDestinations(20));
+
+        // Set default date to tomorrow
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        state.bookingDate = tomorrow.toISOString().split('T')[0];
+
+        function escapeHtml(value = '') {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function escapeJsString(value = '') {
+            return String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        }
+
+        function normalizeImageUrl(url, width = 1200) {
+            if (!url) return '';
+            try {
+                const parsed = new URL(url);
+                if (parsed.hostname.includes('images.unsplash.com')) {
+                    if (!parsed.searchParams.has('auto')) parsed.searchParams.set('auto', 'format');
+                    if (!parsed.searchParams.has('fit')) parsed.searchParams.set('fit', 'crop');
+                    if (!parsed.searchParams.has('q')) parsed.searchParams.set('q', '80');
+                    if (!parsed.searchParams.has('w')) parsed.searchParams.set('w', String(width));
+                }
+                return parsed.toString();
+            } catch {
+                return url;
+            }
+        }
+
+        function createImageFallback(label = 'Glider Travels') {
+            const safeLabel = String(label).trim().slice(0, 30) || 'Glider Travels';
+            const svgLabel = safeLabel
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+            const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 480'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#0d3b7a'/><stop offset='55%' stop-color='#2563eb'/><stop offset='100%' stop-color='#dbeafe'/></linearGradient></defs><rect width='720' height='480' fill='url(#g)'/><rect x='38' y='38' width='644' height='404' rx='22' fill='rgba(255,255,255,0.16)'/><text x='360' y='248' font-family='Arial, sans-serif' font-size='34' font-weight='700' fill='#ffffff' text-anchor='middle'>${svgLabel}</text></svg>`;
+            return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+        }
+
+        function handleTileImageError(img, label = '') {
+            if (!img) return;
+            const fallbackLabel = label || img.dataset.label || 'Glider Travels';
+            if (img.dataset.fallbackApplied === 'svg') return;
+            if (!img.dataset.fallbackApplied) {
+                img.dataset.fallbackApplied = 'local';
+                img.onerror = function () {
+                    img.dataset.fallbackApplied = 'svg';
+                    img.onerror = null;
+                    img.src = createImageFallback(fallbackLabel);
+                };
+                img.src = 'assets/activities/fallback.jpg';
+                return;
+            }
+            img.dataset.fallbackApplied = 'svg';
+            img.onerror = null;
+            img.src = createImageFallback(fallbackLabel);
+        }
+
+        function getQueryParam(key) {
+            return new URLSearchParams(window.location.search).get(key);
+        }
+
+        function applyPageLayout() {
+            if (document.body.classList.contains('page-tour')) {
+                const homeView = document.getElementById('view-home');
+                const detailView = document.getElementById('view-detail');
+                if (homeView) homeView.classList.add('view-hidden');
+                if (detailView) detailView.classList.remove('view-hidden');
+            }
+        }
+
+        function applyPageParams() {
+            if (document.body.classList.contains('page-tour')) {
+                const id = getQueryParam('id');
+                if (id) {
+                    openTour(id);
+                } else {
+                    window.location.href = 'tours.html';
+                }
+            }
+
+            if (document.body.classList.contains('page-tours')) {
+                const cat = getQueryParam('cat');
+                const q = getQueryParam('q');
+                if (cat) setCategory(cat);
+                if (q) {
+                    document.getElementById('nav-search').value = q;
+                    if (document.getElementById('hero-search')) {
+                        document.getElementById('hero-search').value = q;
+                    }
+                    state.search = q;
+                    executeSearch();
+                }
+            }
+
+            if (document.body.classList.contains('page-activities')) {
+                const dest = getQueryParam('dest');
+                if (dest) {
+                    setActivityDestination(dest);
+                }
+                const activitiesSection = document.getElementById('activities-section');
+                if (activitiesSection) activitiesSection.classList.remove('hidden');
+            }
+        }
+
+        // --- 3. INIT & RENDER ---
+        document.addEventListener('DOMContentLoaded', () => {
+            applyPageLayout();
+            INVENTORY.forEach((tour, idx) => {
+                tour.img = normalizeImageUrl(tour.img || resolveDestinationImage(tour.dest, '', idx), 1200);
+            });
+            DESTINATIONS.forEach((destination, idx) => {
+                destination.img = normalizeImageUrl(destination.img || resolveDestinationImage(destination.name, '', idx), 760);
+            });
+
+            document.getElementById('grid-title').innerText = `All Premium Tours (${INVENTORY.length} itineraries)`;
+            renderCollections();
+            const collectionsTitle = document.querySelector('#home-collections h2');
+            const collectionsKicker = document.querySelector('#home-collections .section-kicker');
+            if (document.body.classList.contains('page-activities')) {
+                if (collectionsTitle) collectionsTitle.innerText = 'What to do';
+                if (collectionsKicker) collectionsKicker.innerText = 'Activities Guide';
+            }
+            renderReviews();
+            renderDestinations();
+            renderActivityDestinations();
+            renderActivities();
+            renderGliderSelect(state.activityDestination);
+            renderGrid();
+            document.getElementById('book-date').value = state.bookingDate;
+            applyPageParams();
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    closeMobileMenu();
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 768) {
+                    closeMobileMenu();
+                }
+            });
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) stopReviewAutoplay();
+                else startReviewAutoplay();
+            });
+        });
+
+        function renderCollections() {
+            const container = document.getElementById('collection-grid');
+            if (!container) return;
+
+            container.innerHTML = CURATED_DESTINATIONS.map((dest, idx) => `
+                <button onclick="handleCollectionClick('${escapeJsString(dest.search)}')" class="collection-card cursor-pointer text-left group focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2">
+                    <div class="relative h-36 overflow-hidden">
+                        <img src="${normalizeImageUrl(resolveDestinationImage(dest.key, '', idx + 1), 900)}" alt="${escapeHtml(dest.label)}" class="w-full h-full object-cover" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-label="${escapeHtml(dest.label)}" onerror="handleTileImageError(this)">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent"></div>
+                        <span class="absolute top-2 right-2 text-[10px] font-bold bg-white/90 text-blue-900 px-2 py-1 rounded-md">${dest.cat}</span>
+                        <div class="absolute left-3 bottom-3 text-white">
+                            <p class="text-sm font-bold leading-tight">${dest.label}</p>
+                        </div>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function collapseCollectionExpand() {
+            const panel = document.getElementById('collection-expand');
+            if (!panel) return;
+            panel.classList.remove('open');
+            panel.style.maxHeight = '0px';
+        }
+
+        function renderCollectionExpand(key, mode) {
+            const panel = document.getElementById('collection-expand');
+            if (!panel) return;
+
+            const isTours = mode === 'tours';
+            const tours = toursForDestination(key);
+            const activities = buildActivityItems(key);
+            const header = isTours ? `Tours in ${key}` : `Activities in ${key}`;
+            const subtitle = isTours
+                ? `${tours.length} tours curated for ${key}.`
+                : `${activities.length} activities curated for ${key}.`;
+
+            const cards = isTours
+                ? (tours.length
+                    ? tours.slice(0, 4).map((t) => `
+                        <button onclick="openTour('${t.id}')" class="bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition group text-left focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2">
+                            <div class="relative h-36 overflow-hidden">
+                                <img src="${normalizeImageUrl(t.img, 900)}" alt="${escapeHtml(t.name)}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-label="${escapeHtml(t.dest)}" onerror="handleTileImageError(this)">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent"></div>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="text-sm font-bold text-gray-900 line-clamp-2">${escapeHtml(t.name)}</h4>
+                                <p class="text-[11px] text-blue-800/90 font-semibold mt-1">${t.duration} | ${escapeHtml(t.dest)}</p>
+                                <p class="text-base font-black text-brand mt-1">${formatINR(t.price)}</p>
+                                <p class="price-note">${PRICE_NOTE_TEXT}</p>
+                            </div>
+                        </button>
+                    `).join('')
+                    : `<div class="col-span-full bg-white border border-blue-100 rounded-xl p-4 text-sm text-gray-500">No tours found for ${escapeHtml(key)} yet.</div>`)
+                : (activities.length
+                    ? activities.slice(0, 4).map((item) => {
+                        const displayPrice = activityDisplayPrice(item);
+                        const priceHtml = displayPrice
+                            ? `<p class="text-base font-black text-brand mt-1">${formatINR(displayPrice)}</p><p class="price-note">${PRICE_NOTE_TEXT}</p>`
+                            : `<p class="text-xs text-gray-500 mt-1">Price on request</p><p class="price-note">${PRICE_NOTE_TEXT}</p>`;
+                        return `
+                            <article class="bg-white rounded-xl overflow-hidden border border-blue-100 shadow-sm hover:shadow-lg transition group">
+                                <div class="relative h-36 overflow-hidden">
+                                    <img src="${normalizeImageUrl(item.img, 900)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-label="${escapeHtml(item.dest)}" onerror="handleTileImageError(this, item.dest)">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-black/0 to-transparent"></div>
+                                    <span class="absolute top-3 left-3 bg-white/90 text-blue-900 text-[10px] font-extrabold uppercase tracking-widest px-2 py-1 rounded-md">${escapeHtml(item.dest)}</span>
+                                </div>
+                                <div class="p-4">
+                                    <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-blue-700">${item.source}</p>
+                                    <h4 class="text-sm font-bold text-gray-900 mt-2 leading-tight line-clamp-2">${escapeHtml(item.title)}</h4>
+                                    ${priceHtml}
+                                </div>
+                            </article>
+                        `;
+                    }).join('')
+                    : `<div class="col-span-full bg-white border border-blue-100 rounded-xl p-4 text-sm text-gray-500">No activities found for ${escapeHtml(key)} yet.</div>`);
+
+            panel.innerHTML = `
+                <div class="section-panel p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                        <div>
+                            <p class="section-kicker">Destination Filter</p>
+                            <h3 class="text-lg font-bold text-gray-900">${header}</h3>
+                            <p class="text-xs text-gray-500 mt-1">${subtitle}</p>
+                        </div>
+                        <button class="luxury-clear-btn text-xs cursor-pointer transition focus:outline-none" onclick="collapseCollectionExpand()">Close</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        ${cards}
+                    </div>
+                    <div class="mt-4 flex justify-end">
+                        <a href="${isTours ? `tours.html?q=${encodeURIComponent(key)}` : `activities.html?dest=${encodeURIComponent(key)}`}" class="text-sm font-semibold text-brand hover:text-blue-700 transition">View all ${isTours ? 'tours' : 'activities'}</a>
+                    </div>
+                </div>
+            `;
+
+            panel.classList.add('open');
+            panel.style.maxHeight = `${panel.scrollHeight}px`;
+            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function handleCollectionClick(searchKey = '') {
+            const key = resolveActivityDestination(searchKey) || searchKey;
+            const isTours = document.body.classList.contains('page-tours');
+            const isActivities = document.body.classList.contains('page-activities');
+
+            if (isTours || isActivities) {
+                if (state.collectionExpandKey === key) {
+                    state.collectionExpandKey = '';
+                    collapseCollectionExpand();
+                    return;
+                }
+                state.collectionExpandKey = key;
+                if (isTours) {
+                    setSearch(key);
+                    renderCollectionExpand(key, 'tours');
+                } else {
+                    setActivityDestination(key);
+                    renderCollectionExpand(key, 'activities');
+                }
+                return;
+            }
+
+            setSearch(key);
+        }
+
+        function renderReviews() {
+            const track = document.getElementById('review-track');
+            const dots = document.getElementById('review-dots');
+            if (!track || !dots) return;
+
+            const shuffledReviews = [...COMPANY_REVIEWS].sort(() => Math.random() - 0.5);
+            const slides = shuffledReviews.map((review) => {
+                const stars = '<i class="fa-solid fa-star"></i>'.repeat(review.rating || 5);
+                const initials = review.name
+                    .split(' ')
+                    .slice(0, 2)
+                    .map((part) => part[0])
+                    .join('')
+                    .toUpperCase();
+                return `
+                    <article class="review-slide">
+                        <div class="p-5 md:p-7 flex flex-col justify-center h-full">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="review-stars text-xs">${stars}</span>
+                                <span class="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">Verified Traveler</span>
+                            </div>
+                            <p class="text-sm md:text-base text-slate-700 leading-relaxed">"${escapeHtml(review.text)}"</p>
+                            <div class="mt-5 pt-4 border-t border-blue-100 flex items-center gap-3">
+                                <span class="review-badge">${escapeHtml(initials)}</span>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-900">${escapeHtml(review.name)}</p>
+                                    <p class="text-xs text-slate-500">${escapeHtml(review.city)}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            });
+
+            track.innerHTML = slides.join('');
+            reviewCarousel.total = shuffledReviews.length;
+            reviewCarousel.index = 0;
+
+            dots.innerHTML = Array.from({ length: reviewCarousel.total }, (_, idx) => `
+                <button class="review-dot ${idx === 0 ? 'active' : ''}" onclick="goToReviewSlide(${idx})" aria-label="Review slide ${idx + 1}"></button>
+            `).join('');
+
+            updateReviewCarousel();
+            startReviewAutoplay();
+        }
+
+        function updateReviewCarousel() {
+            const track = document.getElementById('review-track');
+            if (!track || !reviewCarousel.total) return;
+            track.style.transform = `translateX(-${reviewCarousel.index * 100}%)`;
+
+            const dots = document.querySelectorAll('#review-dots .review-dot');
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === reviewCarousel.index);
+            });
+        }
+
+        function goToReviewSlide(index) {
+            if (!reviewCarousel.total) return;
+            reviewCarousel.index = (index + reviewCarousel.total) % reviewCarousel.total;
+            updateReviewCarousel();
+            startReviewAutoplay();
+        }
+
+        function stopReviewAutoplay() {
+            if (reviewCarousel.timer) {
+                clearInterval(reviewCarousel.timer);
+                reviewCarousel.timer = null;
+            }
+        }
+
+        function startReviewAutoplay() {
+            if (reviewCarousel.total <= 1) return;
+            stopReviewAutoplay();
+            reviewCarousel.timer = setInterval(() => {
+                reviewCarousel.index = (reviewCarousel.index + 1) % reviewCarousel.total;
+                updateReviewCarousel();
+            }, 4200);
+        }
+
+        function renderDestinations() {
+            const destinationPool = getFeaturedDestinations(21);
+            const container = document.getElementById('dest-grid');
+            container.innerHTML = destinationPool.map(d => `
+                <button class="cursor-pointer group block w-full text-left focus:outline-none" onclick="setSearch('${escapeJsString(d.name)}')">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-3 relative shadow-sm border border-transparent group-hover:border-blue-200 transition-all">
+                        <img src="${d.img}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="${escapeHtml(d.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-label="${escapeHtml(d.name)}" onerror="handleTileImageError(this)">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-black/0 to-transparent"></div>
+                    </div>
+                    <p class="text-sm font-bold text-gray-800 text-center tracking-wide group-hover:text-brand transition">${d.name}</p>
+                </button>
+            `).join('');
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('inventory-grid');
+            const noRes = document.getElementById('no-results');
+            
+            const q = state.search.toLowerCase();
+            const filtered = INVENTORY.filter(t => {
+                const matchSearch = t.name.toLowerCase().includes(q) || t.dest.toLowerCase().includes(q);
+                const matchCat = state.category === 'All' || t.cat === state.category;
+                return matchSearch && matchCat;
+            });
+            const isHome = document.body.classList.contains('page-home');
+            const visibleTours = (isHome && !state.search)
+                ? [...filtered].sort((a, b) => a.price - b.price).slice(0, 2)
+                : filtered;
+            const gridTitle = document.getElementById('grid-title');
+            if (gridTitle && isHome && !state.search) {
+                gridTitle.innerText = 'Featured Tours';
+            }
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                noRes.classList.remove('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            noRes.classList.add('hidden');
+
+            grid.innerHTML = visibleTours.map(t => `
+                <button onclick="openTour('${t.id}')" class="bg-white rounded-[22px] overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group flex flex-col h-[366px] text-left w-full focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2">
+                    <div class="relative h-52 overflow-hidden flex-shrink-0 w-full">
+                        <img src="${t.img}" alt="${escapeHtml(t.name)}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-label="${escapeHtml(t.dest)}" onerror="handleTileImageError(this)">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent"></div>
+                        <div class="absolute right-3 top-3 bg-white/90 text-blue-900 text-[10px] font-extrabold uppercase tracking-widest px-2 py-1 rounded-md">${t.cat}</div>
+                        ${t.tag ? `<div class="absolute bottom-3 left-3 bg-brand text-white text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded shadow-md">${t.tag}</div>` : ''}
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow justify-between w-full">
+                        <div>
+                            <h3 class="text-[15px] font-bold text-gray-900 line-clamp-2 leading-tight group-hover:text-brand transition">${t.name}</h3>
+                            <div class="flex items-center space-x-2 mt-2">
+                                <span class="flex items-center text-xs font-bold text-brand"><i class="fa-solid fa-star mr-1"></i> ${t.rating}</span>
+                                <span class="text-[11px] text-gray-400">(${t.reviews} reviews)</span>
+                            </div>
+                            <p class="text-[11px] text-blue-800/90 font-semibold mt-2 tracking-wide">${t.duration} | ${t.dest}</p>
+                        </div>
+                        <div class="mt-2 pt-3 border-t border-gray-100 flex justify-between items-end w-full">
+                            <div>
+                                <p class="text-[11px] text-gray-400 line-through mb-0.5">${formatINR(t.oldPrice)}</p>
+                                <p class="text-lg font-black text-brand leading-none">${formatINR(t.price)}</p>
+                                <p class="price-note">${PRICE_NOTE_TEXT}</p>
+                            </div>
+                            <div class="w-9 h-9 rounded-full bg-blue-50 flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-white transition">
+                                <i class="fa-solid fa-arrow-right text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        // --- 4. NAVIGATION & INTERACTIONS ---
+        function openMobileMenu() {
+            const layer = document.getElementById('mobile-menu');
+            if (!layer) return;
+            layer.classList.add('open');
+            layer.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('menu-open');
+        }
+
+        function closeMobileMenu() {
+            const layer = document.getElementById('mobile-menu');
+            if (!layer) return;
+            layer.classList.remove('open');
+            layer.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('menu-open');
+        }
+
+        function mobileMenuHome() {
+            closeMobileMenu();
+            window.location.href = 'index.html';
+        }
+
+        function mobileMenuCategory(cat) {
+            closeMobileMenu();
+            setCategory(cat);
+        }
+        function mobileMenuSearch(term) {
+            closeMobileMenu();
+            setSearch(term);
+        }
+        function mobileMenuQuickPay() {
+            closeMobileMenu();
+            openCustomPayModal();
+        }
+
+        function navigate(viewName) {
+            closeMobileMenu();
+            if (viewName === 'home' && !document.body.classList.contains('page-home')) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const homeView = document.getElementById('view-home');
+            const detailView = document.getElementById('view-detail');
+            if (homeView) homeView.classList.add('view-hidden');
+            if (detailView) detailView.classList.add('view-hidden');
+
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) target.classList.remove('view-hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setCategory(cat) {
+            const isHomeOrTours = document.body.classList.contains('page-home') || document.body.classList.contains('page-tours');
+            if (!isHomeOrTours) {
+                window.location.href = `tours.html?cat=${encodeURIComponent(cat)}`;
+                return;
+            }
+
+            // Map the data category to the HTML element IDs
+            const mapping = {
+                'All': { id: 'cat-All', textId: 'text-All', iconClass: 'fa-globe' },
+                'South East Asia': { id: 'cat-SEA', textId: 'text-SEA', iconClass: 'fa-umbrella-beach' },
+                'Middle East': { id: 'cat-ME', textId: 'text-ME', iconClass: 'fa-building' },
+                'India': { id: 'cat-India', textId: 'text-India', iconClass: 'fa-map-location-dot' },
+                'World': { id: 'cat-World', textId: 'text-World', iconClass: 'fa-plane' }
+            };
+            
+            // Update Top Categories UI
+            Object.keys(mapping).forEach(c => {
+                const elements = mapping[c];
+                const icon = document.getElementById(elements.id);
+                const text = document.getElementById(elements.textId);
+                
+                if(icon && text) {
+                    if(c === cat) {
+                        icon.className = `w-12 h-12 rounded-full flex items-center justify-center transition mb-2 bg-blue-50 border border-blue-200 text-brand text-lg shadow-[0_8px_18px_-14px_rgba(37,99,235,0.95)]`;
+                        icon.innerHTML = `<i class="fa-solid ${elements.iconClass}"></i>`;
+                        text.className = "text-xs font-bold tracking-wide text-center text-brand";
+                    } else {
+                        icon.className = `w-12 h-12 rounded-full flex items-center justify-center transition mb-2 bg-white border border-slate-200 text-gray-500 group-hover:bg-sky-100 group-hover:text-brand text-lg`;
+                        icon.innerHTML = `<i class="fa-solid ${elements.iconClass}"></i>`;
+                        text.className = "text-xs font-medium text-center text-gray-600 group-hover:text-gray-900";
+                    }
+                }
+            });
+
+            document.getElementById('grid-title').innerText = cat === 'All' ? `All Premium Tours (${INVENTORY.length} itineraries)` : `${cat} Tours`;
+            renderGrid();
+        }
+
+        function handleSearch(e) {
+            if (e.key === 'Enter') executeSearch();
+        }
+
+        function executeSearch() {
+            const navVal = document.getElementById('nav-search').value;
+            const heroVal = document.getElementById('hero-search') ? document.getElementById('hero-search').value : '';
+            
+            state.search = heroVal || navVal;
+            document.getElementById('nav-search').value = state.search;
+            if(document.getElementById('hero-search')) document.getElementById('hero-search').value = state.search;
+
+            const isHomeOrTours = document.body.classList.contains('page-home') || document.body.classList.contains('page-tours');
+            const isActivities = document.body.classList.contains('page-activities');
+            if (!isHomeOrTours && !isActivities) {
+                if (state.search) {
+                    window.location.href = `tours.html?q=${encodeURIComponent(state.search)}`;
+                }
+                return;
+            }
+
+            if (isActivities) {
+                if (state.search) {
+                    const matchedDest = resolveActivityDestination(state.search);
+                    if (matchedDest) {
+                        setActivityDestination(matchedDest);
+                    }
+                }
+                const activitiesSection = document.getElementById('activities-section');
+                if (activitiesSection) activitiesSection.classList.remove('hidden');
+                return;
+            }
+
+            if(state.search) {
+                document.getElementById('grid-title').innerText = `Results for "${state.search}"`;
+            } else {
+                document.getElementById('grid-title').innerText = state.category === 'All' ? `All Premium Tours (${INVENTORY.length} itineraries)` : `${state.category} Tours`;
+            }
+            
+            renderGrid();
+
+            if (state.search) {
+                const matchedDest = resolveActivityDestination(state.search);
+                if (matchedDest) {
+                    setActivityDestination(matchedDest);
+                    renderGliderSelect(matchedDest);
+                } else {
+                    clearGliderSelect();
+                }
+            } else {
+                clearGliderSelect();
+            }
+            
+            // Scroll to grid if on home
+            if(!document.getElementById('view-home').classList.contains('view-hidden')) {
+                document.getElementById('grid-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function setSearch(term) {
+            const isHomeOrTours = document.body.classList.contains('page-home') || document.body.classList.contains('page-tours');
+            const isActivities = document.body.classList.contains('page-activities');
+            if (!isHomeOrTours && !isActivities) {
+                window.location.href = `tours.html?q=${encodeURIComponent(term)}`;
+                return;
+            }
+
+            document.getElementById('nav-search').value = term;
+            if(document.getElementById('hero-search')) document.getElementById('hero-search').value = term;
+            if (document.body.classList.contains('page-home')) {
+                navigate('home');
+            }
+            executeSearch();
+        }
+
+        // --- 5. TOUR DETAILS LOGIC ---
+        function openTour(id) {
+            const tour = INVENTORY.find(t => t.id === id);
+            if(!tour) return;
+            state.activeTour = tour;
+
+            if (!document.body.classList.contains('page-tour')) {
+                window.location.href = `tour.html?id=${encodeURIComponent(id)}`;
+                return;
+            }
+
+            // Populate UI
+            const detailImg = document.getElementById('dt-img');
+            detailImg.dataset.label = tour.dest;
+            detailImg.onerror = function () { handleTileImageError(this, tour.dest); };
+            detailImg.src = normalizeImageUrl(tour.img, 1400);
+            document.getElementById('dt-title').innerText = tour.name;
+            document.getElementById('dt-crumb-name').innerText = tour.name;
+            document.getElementById('dt-loc').innerText = tour.dest;
+            document.getElementById('dt-dest').innerText = tour.dest;
+            document.getElementById('dt-rating').innerText = tour.rating;
+            document.getElementById('dt-reviews').innerText = tour.reviews;
+            
+            document.getElementById('dt-price').innerText = formatINR(tour.price);
+            document.getElementById('dt-old-price').innerText = formatINR(tour.oldPrice);
+            setActivityDestination(tour.dest);
+            renderGliderSelect(tour.dest);
+
+            if(tour.tag) {
+                document.getElementById('dt-tag').innerText = tour.tag;
+                document.getElementById('dt-tag').classList.remove('hidden');
+            } else {
+                document.getElementById('dt-tag').classList.add('hidden');
+            }
+
+            const highlightItems = Array.isArray(tour.highlights) && tour.highlights.length
+                ? tour.highlights
+                : (tour.itinerary || []).slice(0, 5).map((item) => item.title).filter(Boolean);
+
+            const highlightsHTML = highlightItems.slice(0, 8).map((item) => `
+                <span class="itinerary-chip">${escapeHtml(item)}</span>
+            `).join('');
+            const highlightTarget = document.getElementById('dt-highlights-list');
+            if (highlightTarget) highlightTarget.innerHTML = highlightsHTML;
+
+            // Detailed Day-wise Itinerary
+            const itinHTML = (tour.itinerary || []).map((item, idx) => {
+                const meals = Array.isArray(item.meals) && item.meals.length ? item.meals : ['Breakfast'];
+                const segments = [
+                    { icon: 'fa-solid fa-sun', label: 'Morning', text: item.morning || '' },
+                    { icon: 'fa-solid fa-map-location-dot', label: 'Afternoon', text: item.afternoon || '' },
+                    { icon: 'fa-solid fa-moon', label: 'Evening', text: item.evening || '' }
+                ].filter((segment) => segment.text);
+
+                const segmentsHtml = segments.map((segment) => `
+                    <div class="itinerary-slot">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700 mb-1">
+                            <i class="${segment.icon} mr-1"></i>${segment.label}
+                        </p>
+                        <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(segment.text)}</p>
+                    </div>
+                `).join('');
+
+                const highlights = Array.isArray(item.highlights) ? item.highlights.filter(Boolean) : [];
+                const dayHighlights = highlights.length ? `
+                    <div class="flex flex-wrap gap-1.5 mt-3">
+                        ${highlights.slice(0, 4).map((h) => `<span class="itinerary-chip">${escapeHtml(h)}</span>`).join('')}
+                    </div>
+                ` : '';
+
+                const stayText = item.stay || 'Comfort stay included';
+                const transferText = item.transfer || item.transfers || 'Private transfer assistance';
+                const mealsText = meals.join(', ');
+                const summaryText = item.desc || item.summary || 'Day-wise plan curated for smooth travel.';
+
+                return `
+                    <div class="relative pl-12 pb-7 last:pb-0">
+                        <div class="absolute left-0 top-0 w-8 h-8 bg-sky-100 text-brand rounded-full flex items-center justify-center font-bold text-xs z-10 border-4 border-[#F5F5F5]">${idx + 1}</div>
+                        <div class="itinerary-day-card p-4">
+                            <h4 class="font-bold text-[15px] text-slate-900 mb-1">${escapeHtml(item.title || `Day ${idx + 1}`)}</h4>
+                            <p class="text-sm text-slate-600 mb-3">${escapeHtml(summaryText)}</p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                                ${segmentsHtml}
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3">
+                                <div class="itinerary-meta-row">
+                                    <i class="fa-solid fa-bed text-brand mt-0.5"></i>
+                                    <span>${escapeHtml(stayText)}</span>
+                                </div>
+                                <div class="itinerary-meta-row">
+                                    <i class="fa-solid fa-car text-brand mt-0.5"></i>
+                                    <span>${escapeHtml(transferText)}</span>
+                                </div>
+                                <div class="itinerary-meta-row">
+                                    <i class="fa-solid fa-utensils text-brand mt-0.5"></i>
+                                    <span>${escapeHtml(mealsText)}</span>
+                                </div>
+                            </div>
+
+                            ${dayHighlights}
+                            ${item.note ? `<p class="text-[11px] text-slate-500 mt-2"><i class="fa-solid fa-circle-info mr-1"></i>${escapeHtml(item.note)}</p>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('dt-itinerary-list').innerHTML = itinHTML;
+
+            switchTab('itinerary');
+            updateBookingPanel();
+            navigate('detail');
+        }
+
+        function switchTab(tabId) {
+            ['itinerary', 'inclusions', 'policies'].forEach(t => {
+                document.getElementById(`content-${t}`).classList.add('hidden');
+                document.getElementById(`tab-${t}`).className = "tab-btn px-4 py-3 font-bold text-sm whitespace-nowrap text-gray-500 border-b-[3px] border-transparent hover:text-gray-800 transition focus:outline-none";
+            });
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).className = "tab-btn px-4 py-3 font-bold text-sm whitespace-nowrap text-brand border-b-[3px] border-brand transition focus:outline-none";
+        }
+
+        // --- 6. BOOKING & PAYMENT ---
+        function updateGuests(type, change) {
+            if(type === 'adults') state.adults = Math.max(1, state.adults + change);
+            if(type === 'kids') state.kids = Math.max(0, state.kids + change);
+            updateBookingPanel();
+        }
+
+        document.getElementById('book-date').addEventListener('change', (e) => {
+            state.bookingDate = e.target.value;
+        });
+
+        function updateBookingPanel() {
+            if(!state.activeTour) return;
+            document.getElementById('book-adults').innerText = state.adults;
+            document.getElementById('book-kids').innerText = state.kids;
+            
+            const kidPrice = state.activeTour.price * 0.75;
+            const total = (state.activeTour.price * state.adults) + (kidPrice * state.kids);
+            
+            document.getElementById('book-total').innerText = formatINR(total);
+
+            // All multi-day tours take a 50% deposit
+            const payable = total * 0.50;
+            
+            document.getElementById('book-payable-label').innerText = "50% Deposit";
+            document.getElementById('book-payable').innerText = formatINR(payable);
+        }
+
+        function openPayment() {
+            if(!state.activeTour) return;
+            state.isCustomPay = false;
+            const kidPrice = state.activeTour.price * 0.75;
+            const total = (state.activeTour.price * state.adults) + (kidPrice * state.kids);
+            const payable = total * 0.50; // Deposit
+
+            document.getElementById('pay-type-label').innerText = "Paying 50% Deposit";
+            document.getElementById('pay-amount').innerText = formatINR(payable);
+            
+            document.getElementById('modal-payment').classList.remove('view-hidden');
+        }
+
+        function closeModals() {
+            document.getElementById('modal-payment').classList.add('view-hidden');
+            document.getElementById('modal-voucher').classList.add('view-hidden');
+            document.getElementById('modal-custom-pay').classList.add('view-hidden');
+            // Reset payment button
+            const btn = document.getElementById('btn-process-pay');
+            if (btn) {
+                btn.innerHTML = '<i class="fa-regular fa-envelope mr-2"></i> I Have Paid';
+                btn.classList.remove('opacity-70', 'cursor-not-allowed');
+            }
+        }
+
+        function openCustomPayModal() {
+            document.getElementById('modal-custom-pay').classList.remove('view-hidden');
+        }
+
+        function closeCustomPayModal() {
+            document.getElementById('modal-custom-pay').classList.add('view-hidden');
+        }
+
+        function updateCustomDeposit() {
+            const total = parseFloat(document.getElementById('custom-total-amount').value) || 0;
+            const deposit = total * 0.5;
+            document.getElementById('custom-deposit-amount').innerText = formatINR(deposit);
+        }
+
+        function proceedToCustomPayment() {
+            const code = document.getElementById('custom-book-code').value.trim();
+            const total = parseFloat(document.getElementById('custom-total-amount').value);
+            
+            if(!code || !total || isNaN(total)) {
+                showToast("Please enter a valid booking reference and total amount.");
+                return;
+            }
+            
+            state.isCustomPay = true;
+            state.customCode = code;
+            state.customDeposit = total * 0.5;
+            
+            document.getElementById('pay-type-label').innerText = `Custom Booking: ${code}`;
+            document.getElementById('pay-amount').innerText = formatINR(state.customDeposit);
+            
+            closeCustomPayModal();
+            document.getElementById('modal-payment').classList.remove('view-hidden');
+        }
+
+        function processEmailPayment() {
+            let subject = "";
+            let body = "";
+
+            if (state.isCustomPay) {
+                subject = encodeURIComponent(`Payment Screenshot - Custom Booking [${state.customCode}]`);
+                body = encodeURIComponent(`Hi Glider Support,\n\nI have successfully made the 50% deposit payment of ${formatINR(state.customDeposit)} for my custom booking reference: ${state.customCode}.\n\n*PLEASE ATTACH YOUR PAYMENT SCREENSHOT TO THIS EMAIL*\n\nThank you.`);
+            } else {
+                if(!state.activeTour) return;
+                
+                const kidPrice = state.activeTour.price * 0.75;
+                const total = (state.activeTour.price * state.adults) + (kidPrice * state.kids);
+                const payable = total * 0.50;
+                
+                subject = encodeURIComponent(`Payment Screenshot - ${state.activeTour.name}`);
+                body = encodeURIComponent(`Hi Glider Support,\n\nI have successfully made the 50% deposit payment of ${formatINR(payable)} for the "${state.activeTour.name}" booking.\n\n*PLEASE ATTACH YOUR PAYMENT SCREENSHOT TO THIS EMAIL*\n\nBooking Details:\n- Tour: ${state.activeTour.name}\n- Travel Date: ${state.bookingDate || document.getElementById('book-date').value}\n- Adults: ${state.adults}\n- Kids: ${state.kids}\n\nThank you.`);
+            }
+            
+            window.location.href = `mailto:support@glidertravels.com?subject=${subject}&body=${body}`;
+
+            const btn = document.getElementById('btn-process-pay');
+            btn.disabled = true;
+            btn.classList.add('opacity-70', 'cursor-not-allowed');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Processing...';
+
+            setTimeout(() => {
+                closeModals();
+                showVoucher();
+                btn.disabled = false;
+                btn.classList.remove('opacity-70', 'cursor-not-allowed');
+                btn.innerHTML = '<i class="fa-regular fa-envelope mr-2"></i> I Have Paid';
+            }, 1200);
+
+            showToast("Opening Email app. Please attach screenshot in the email.");
+        }
+
+        function showVoucher() {
+            if (state.isCustomPay) {
+                document.getElementById('v-title').innerText = "Custom Booking Package";
+                document.getElementById('v-dest-voucher').innerText = "As per Itinerary";
+                document.getElementById('v-duration').innerText = "Custom";
+                document.getElementById('v-date').innerText = "TBC";
+                document.getElementById('v-guests').innerText = "Custom Pax";
+                document.getElementById('v-id').innerText = state.customCode.toUpperCase();
+            } else {
+                const t = state.activeTour;
+                document.getElementById('v-title').innerText = t.name;
+                document.getElementById('v-dest-voucher').innerText = t.dest;
+                document.getElementById('v-duration').innerText = t.duration;
+                document.getElementById('v-date').innerText = document.getElementById('book-date').value;
+                document.getElementById('v-guests').innerText = `${state.adults} Adults, ${state.kids} Kids`;
+                
+                const randomId = `GL-${Date.now().toString().slice(-6)}-${Math.floor(Math.random() * 1000)}`;
+                document.getElementById('v-id').innerText = randomId;
+            }
+
+            document.getElementById('modal-voucher').classList.remove('view-hidden');
+        }
+
+        // --- 7. UTILITIES ---
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-[-20px]');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-20px]');
+            }, 3000);
+        }
+
+    </script>
+    <script src="backend-config.js"></script>
+    <script src="glider-admin.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

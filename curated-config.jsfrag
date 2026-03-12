@@ -1,0 +1,246 @@
+﻿        const DESTINATION_IMAGE_POOLS = {
+    "Goa":  [
+                "https://upload.wikimedia.org/wikipedia/commons/e/ec/Baga_Beach%2C_Goa_at_night_-_panoramio.jpg",
+                "https://upload.wikimedia.org/wikipedia/commons/f/f0/Bw_%28225071167%29.jpeg",
+                "https://upload.wikimedia.org/wikipedia/commons/1/19/Ready_To_Sail_%28163571173%29.jpeg",
+                "https://upload.wikimedia.org/wikipedia/commons/f/fd/Aguada_Fort%2C_India_Goa.jpg",
+                "https://upload.wikimedia.org/wikipedia/commons/f/f4/Aguada_Fort_%2C_Goa%2C_India.JPG",
+                "https://upload.wikimedia.org/wikipedia/commons/6/6b/Aguada_Fort_-_Sinquerim_Beach_-_Goa_-_0001.jpg",
+                "https://upload.wikimedia.org/wikipedia/commons/e/ea/Aguada_Fort_-_Sinquerim_Beach_-_Goa_-_001.jpg",
+                "https://upload.wikimedia.org/wikipedia/commons/7/7c/Aguada_Fort_Top_View%2C_North_Goa.jpg"
+            ],
+    "Manali":  [
+                   "https://upload.wikimedia.org/wikipedia/commons/4/43/Harmony_%28247668343%29.jpeg",
+                   "https://upload.wikimedia.org/wikipedia/commons/3/3a/Manali_Trance.jpg",
+                   "https://upload.wikimedia.org/wikipedia/commons/a/aa/Mid_Himalayan_Range_%28166389793%29.jpeg",
+                   "https://upload.wikimedia.org/wikipedia/commons/e/ec/Transhumance_%2846725756%29.jpeg",
+                   "https://upload.wikimedia.org/wikipedia/commons/f/fd/A_view_of_solang_valley_on_the_way_to_rohtang_pass.jpg",
+                   "https://upload.wikimedia.org/wikipedia/commons/7/7f/Bouldering_in_Solang_Valley_-_Manali%2C_India.jpg",
+                   "https://upload.wikimedia.org/wikipedia/commons/d/d0/Kullu_manali_%2828%29.JPG",
+                   "https://upload.wikimedia.org/wikipedia/commons/0/0f/Kullu_manali_%2829%29.JPG"
+               ],
+    "Kerala":  [
+                   "https://upload.wikimedia.org/wikipedia/commons/7/78/A_Morning_In_Kerala_India_%2867114233%29.jpeg",
+                   "https://upload.wikimedia.org/wikipedia/commons/1/13/Kerala_Houseboat_%28191490747%29.jpeg",
+                   "https://upload.wikimedia.org/wikipedia/commons/b/b5/Let_S_Go_Fishing_%28162510199%29.jpeg",
+                   "https://upload.wikimedia.org/wikipedia/commons/2/2c/The_Journey_%28243031037%29.jpeg",
+                   "https://upload.wikimedia.org/wikipedia/commons/6/6c/The_Twilight_Sail_%28165031421%29.jpeg",
+                   "https://upload.wikimedia.org/wikipedia/commons/7/7f/Travelling_in_the_Kerala_backwaters_%286099990644%29.jpg",
+                   "https://upload.wikimedia.org/wikipedia/commons/2/29/1_aerial_view_of_Munnar_Tea_Gardens_Kerala_India_2016.jpg",
+                   "https://upload.wikimedia.org/wikipedia/commons/0/0b/Amidst_the_Tea_Gardens_%28Unsplash%29.jpg"
+               ],
+    "Thailand":  [
+                     "https://upload.wikimedia.org/wikipedia/commons/0/0c/Bang_Lamung%2C_Bang_Lamung_District%2C_Chon_Buri%2C_Thailand_-_panoramio.jpg",
+                     "https://upload.wikimedia.org/wikipedia/commons/4/4b/Cindy_Chen.jpg",
+                     "https://upload.wikimedia.org/wikipedia/commons/d/dc/Doi_Saket_Temple_Chiang_Mai_Thailand_1.jpg",
+                     "https://upload.wikimedia.org/wikipedia/commons/6/6b/Doi_Saket_Temple_Chiang_Mai_Thailand_2.jpg",
+                     "https://upload.wikimedia.org/wikipedia/commons/a/a7/Doi_Suthep_Temple_Chiang_Mai_Thailand_3.jpg",
+                     "https://upload.wikimedia.org/wikipedia/commons/6/60/Doi_Suthep_Temple_Chiang_Mai_Thailand_4.jpg",
+                     "https://upload.wikimedia.org/wikipedia/commons/6/6e/Doi_Suthep_Temple_Chiang_Mai_Thailand_5.jpg",
+                     "https://upload.wikimedia.org/wikipedia/commons/b/b7/Doi_Suthep_Temple_Chiang_Mai_Thailand_6.jpg"
+                 ],
+    "Vietnam":  [
+                    "https://upload.wikimedia.org/wikipedia/commons/a/a1/Empty_Beach_Vietnam_%28187437059%29.jpeg",
+                    "https://upload.wikimedia.org/wikipedia/commons/d/dc/Hanoi%2C_Vietnam_%2849538227118%29.jpg",
+                    "https://upload.wikimedia.org/wikipedia/commons/0/04/Hanoi%2C_Vietnam_%2849538274153%29.jpg",
+                    "https://upload.wikimedia.org/wikipedia/commons/b/bc/Hanoi%2C_Vietnam_%2849538318903%29.jpg",
+                    "https://upload.wikimedia.org/wikipedia/commons/6/68/Hanoi%2C_Vietnam_%2849538321868%29.jpg",
+                    "https://upload.wikimedia.org/wikipedia/commons/3/3e/Hanoi%2C_Vietnam_%2849538764046%29.jpg",
+                    "https://upload.wikimedia.org/wikipedia/commons/2/20/Hanoi%2C_Vietnam_%2849539039142%29.jpg",
+                    "https://upload.wikimedia.org/wikipedia/commons/6/6e/Travelling_on_Highway_1_to_Hue%2C_Vietnam_-_Flickr_-_David_McKelvey.jpg"
+                ],
+    "Singapore":  [
+                      "https://upload.wikimedia.org/wikipedia/commons/4/47/Central_Business_District_skyline%2C_Singapore%2C_at_night.jpg",
+                      "https://upload.wikimedia.org/wikipedia/commons/b/b7/Central_Business_District_skyline%2C_Singapore%2C_at_night_-_20140215-03.jpg",
+                      "https://upload.wikimedia.org/wikipedia/commons/6/6c/Lighted_polyhedral_building_Louis_Vuitton_in_Singapore.jpg",
+                      "https://upload.wikimedia.org/wikipedia/commons/1/16/Marina_Bay_Singapore-3499.jpg",
+                      "https://upload.wikimedia.org/wikipedia/commons/9/93/Night_skyline_of_the_Central_Business_District%2C_Singapore_-_20121112.jpg",
+                      "https://upload.wikimedia.org/wikipedia/commons/a/ae/Parliament_House_and_the_Singapore_skyline_-_2002.jpg",
+                      "https://upload.wikimedia.org/wikipedia/commons/3/3c/Singapore_%28SG%29%2C_Marina_Bay%2C_Night_View_--_2019_--_4573-81.jpg",
+                      "https://upload.wikimedia.org/wikipedia/commons/9/92/Singapore_%28SG%29%2C_Marina_Bay%2C_Night_View_--_2019_--_4697.jpg"
+                  ],
+    "Bali":  [
+                 "https://upload.wikimedia.org/wikipedia/commons/d/d2/500px_photo_%28137035547%29.jpeg",
+                 "https://upload.wikimedia.org/wikipedia/commons/c/ce/Arjuna_Statue_%28219116197%29.jpeg",
+                 "https://upload.wikimedia.org/wikipedia/commons/c/cb/Balangan_red_sunset_bali_travel_photos_wokshots.jpg",
+                 "https://upload.wikimedia.org/wikipedia/commons/f/f0/Balangan_sunset_bali_travel_photos_wokshots_surfer_silhouette.jpg",
+                 "https://upload.wikimedia.org/wikipedia/commons/1/1c/Balangan_sunset_blue_and_orange_bali_travel_photos_wokshots.jpg",
+                 "https://upload.wikimedia.org/wikipedia/commons/d/d0/Bali_2017_%28214594567%29.jpeg",
+                 "https://upload.wikimedia.org/wikipedia/commons/a/a2/Bali_2017_%28214594569%29.jpeg",
+                 "https://upload.wikimedia.org/wikipedia/commons/1/12/Bali_2017_%28214594603%29.jpeg"
+             ],
+    "Maldives":  [
+                     "https://upload.wikimedia.org/wikipedia/commons/7/7a/Aerial_shot%2C_Maldives.jpg",
+                     "https://upload.wikimedia.org/wikipedia/commons/7/71/BEAUTIFUL_LAGOON_OF_KURUMBA_ISLAND_-_panoramio.jpg",
+                     "https://upload.wikimedia.org/wikipedia/commons/3/39/BEAUTIFUL_LAGOON_OF_KURUMBA_ISLAND_-_panoramio_%281%29.jpg",
+                     "https://upload.wikimedia.org/wikipedia/commons/b/b7/BLACK_TIP_SHARKS_ON_KURUMBA_ISLAND_5_-_panoramio.jpg",
+                     "https://upload.wikimedia.org/wikipedia/commons/4/42/Boathouse_neighborhood_%28Unsplash%29.jpg",
+                     "https://upload.wikimedia.org/wikipedia/commons/4/44/Essential_Maldives_%28COCOA_ISLAND-MALDIVES%29_%289378369246%29.jpg",
+                     "https://upload.wikimedia.org/wikipedia/commons/a/a6/Fun_Island_Resort%2C_Maldives.jpg",
+                     "https://upload.wikimedia.org/wikipedia/commons/b/be/KURUMBA_ISLAND_AS_SEEN_FROM_THE_AIR_2_-_panoramio.jpg"
+                 ],
+    "Switzerland":  [
+                        "https://upload.wikimedia.org/wikipedia/commons/e/ea/002_Wild_Alpine_Ibex_Swiss_Alps_and_Creux_du_Van_Photo_by_Giles_Laurent.jpg",
+                        "https://upload.wikimedia.org/wikipedia/commons/d/dc/006_Wild_Baby_Alpine_Chamois_Creux_du_Van_and_Swiss_Alps_Sunset_colors_Photo_by_Giles_Laurent.jpg",
+                        "https://upload.wikimedia.org/wikipedia/commons/6/64/010d_Wild_Bearded_Vulture_in_flight_at_Pfyn-Finges_%28Switzerland%29_Photo_by_Giles_Laurent.jpg",
+                        "https://upload.wikimedia.org/wikipedia/commons/c/cf/010e_Wild_Bearded_Vulture_in_flight_at_Pfyn-Finges_%28Switzerland%29_Photo_by_Giles_Laurent.jpg",
+                        "https://upload.wikimedia.org/wikipedia/commons/0/09/024_Wild_Bearded_Vulture_Swiss_Alps_Pfyn-Finges_Photo_by_Giles_Laurent.jpg",
+                        "https://upload.wikimedia.org/wikipedia/commons/c/c7/031_Narcissus_field_with_a_view_of_Lake_Geneva_and_Swiss_Alps_Photo_by_Giles_Laurent.jpg",
+                        "https://upload.wikimedia.org/wikipedia/commons/f/fd/034_Creux_du_Van_and_Swiss_Alps_with_snow_at_Sunset_Photo_by_Giles_Laurent.jpg",
+                        "https://upload.wikimedia.org/wikipedia/commons/e/e0/036_Snow_Tree_and_Swiss_Alps_at_Creux_du_Van_Photo_by_Giles_Laurent.jpg"
+                    ],
+    "Dubai":  [
+                  "https://upload.wikimedia.org/wikipedia/commons/7/7d/Burj_Dubai_skyline_%284220501733%29.jpg",
+                  "https://upload.wikimedia.org/wikipedia/commons/9/90/Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg",
+                  "https://upload.wikimedia.org/wikipedia/commons/c/c5/Chess_Olympiad_Dubai_1986_Skyline.jpg",
+                  "https://upload.wikimedia.org/wikipedia/commons/5/55/Dubai_-_2004_skyline.JPG",
+                  "https://upload.wikimedia.org/wikipedia/commons/8/81/Dubai_-_Creek_%E2%80%93_Skyline_-_%D8%A7%D9%84%D8%AE%D9%88%D8%B1_-_%D8%A7%D9%84%D8%A3%D9%81%D9%82_-_panoramio.jpg",
+                  "https://upload.wikimedia.org/wikipedia/commons/5/54/Dubai_-_Skyline_of_Sarjah_-_panoramio.jpg",
+                  "https://upload.wikimedia.org/wikipedia/commons/0/0a/Dubai_Marina_Skyline_%283to4%29.jpg",
+                  "https://upload.wikimedia.org/wikipedia/commons/8/89/Dubai_Marina_Skyline_on_16_April_2007.jpg"
+              ],
+    "Europe":  [
+                   "https://upload.wikimedia.org/wikipedia/commons/0/06/Alps_from_Lauterbrunnen_-_DPLA_-_e0b420637dfa5f1d0aa55aa2c71c8ccb.jpg",
+                   "https://upload.wikimedia.org/wikipedia/commons/7/7b/Austria_%28178987497%29.jpeg",
+                   "https://upload.wikimedia.org/wikipedia/commons/2/21/Austria_%28178987503%29.jpeg",
+                   "https://upload.wikimedia.org/wikipedia/commons/4/49/Austria_%28178987505%29.jpeg",
+                   "https://upload.wikimedia.org/wikipedia/commons/2/27/Austria_%28178987507%29.jpeg",
+                   "https://upload.wikimedia.org/wikipedia/commons/8/88/Austria_%28178987511%29.jpeg",
+                   "https://upload.wikimedia.org/wikipedia/commons/5/5c/Col_De_La_Bonette_%28220095437%29.jpeg",
+                   "https://upload.wikimedia.org/wikipedia/commons/c/c6/Dust_in_the_Wind_over_Winter-Bound_Europe_%28NESDIS_2021-02-09%29.jpg"
+               ],
+    "Georgia":  [
+                    "https://upload.wikimedia.org/wikipedia/commons/c/cf/03_-_Rustaveli_-_Tbilisi.jpg",
+                    "https://upload.wikimedia.org/wikipedia/commons/e/eb/City_skyline%2C_Tbilisi_-_panoramio.jpg",
+                    "https://upload.wikimedia.org/wikipedia/commons/6/60/City_skyline%2C_Tbilisi_-_panoramio_%281%29.jpg",
+                    "https://upload.wikimedia.org/wikipedia/commons/b/b7/Downtown_Tbilisi%2C_Georgia%2C_in_the_forefront_Hotel_Iveria%2C_May_2002.jpg",
+                    "https://upload.wikimedia.org/wikipedia/commons/1/14/Levan_eliava.jpg",
+                    "https://upload.wikimedia.org/wikipedia/commons/3/32/Setting_the_Stage_for_Shared_Horizons_2013_%289128475984%29.jpg",
+                    "https://upload.wikimedia.org/wikipedia/commons/1/1c/%22Kazbegi%22%2C_Eastern_slopes_of_Terek_river_valley%2C_Caucasus%2C_Georgia.jpg",
+                    "https://upload.wikimedia.org/wikipedia/commons/7/7b/%22Kazbegi%22%2C_Mount_Kazbek_range_obscured_by_clouds_and_rays_of_setting_sun%2C_Georgia.jpg"
+                ]
+};
+        const CURATED_DESTINATIONS = [
+    {
+        "key":  "Goa",
+        "cat":  "India",
+        "label":  "Goa",
+        "search":  "Goa"
+    },
+    {
+        "key":  "Manali",
+        "cat":  "India",
+        "label":  "Manali",
+        "search":  "Manali"
+    },
+    {
+        "key":  "Kerala",
+        "cat":  "India",
+        "label":  "Kerala",
+        "search":  "Kerala"
+    },
+    {
+        "key":  "Thailand",
+        "cat":  "South East Asia",
+        "label":  "Thailand",
+        "search":  "Thailand"
+    },
+    {
+        "key":  "Vietnam",
+        "cat":  "South East Asia",
+        "label":  "Vietnam",
+        "search":  "Vietnam"
+    },
+    {
+        "key":  "Singapore",
+        "cat":  "South East Asia",
+        "label":  "Singapore",
+        "search":  "Singapore"
+    },
+    {
+        "key":  "Bali",
+        "cat":  "South East Asia",
+        "label":  "Bali",
+        "search":  "Bali"
+    },
+    {
+        "key":  "Maldives",
+        "cat":  "World",
+        "label":  "Maldives",
+        "search":  "Maldives"
+    },
+    {
+        "key":  "Switzerland",
+        "cat":  "World",
+        "label":  "Switzerland",
+        "search":  "Switzerland"
+    },
+    {
+        "key":  "Dubai",
+        "cat":  "Middle East",
+        "label":  "Dubai",
+        "search":  "Dubai"
+    },
+    {
+        "key":  "Europe",
+        "cat":  "World",
+        "label":  "Europe",
+        "search":  "Europe"
+    },
+    {
+        "key":  "Georgia",
+        "cat":  "World",
+        "label":  "Georgia",
+        "search":  "Georgia"
+    }
+];
+        const CURATED_VARIANTS = [
+    {
+        "code":  "essential",
+        "label":  "Essentials",
+        "nights":  3,
+        "days":  4,
+        "tag":  "Popular",
+        "mult":  1
+    },
+    {
+        "code":  "comfort",
+        "label":  "Comfort Escape",
+        "nights":  4,
+        "days":  5,
+        "tag":  "Best Seller",
+        "mult":  1.12
+    },
+    {
+        "code":  "premium",
+        "label":  "Premium Journey",
+        "nights":  5,
+        "days":  6,
+        "tag":  "Premium",
+        "mult":  1.24
+    },
+    {
+        "code":  "culture",
+        "label":  "Culture Trail",
+        "nights":  4,
+        "days":  5,
+        "tag":  "Culture",
+        "mult":  1.08
+    },
+    {
+        "code":  "family",
+        "label":  "Family Delight",
+        "nights":  5,
+        "days":  6,
+        "tag":  "Family",
+        "mult":  1.18
+    },
+    {
+        "code":  "signature",
+        "label":  "Signature Holiday",
+        "nights":  6,
+        "days":  7,
+        "tag":  "Luxury",
+        "mult":  1.36
+    }
+];
